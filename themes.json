@@ -1,0 +1,59 @@
+{
+  "themes": [
+    {
+      "key": "semicon",
+      "name": "半導体・光電融合",
+      "short": "半導体",
+      "eyebrow": "Semiconductor · Photonics",
+      "cats": [
+        { "key": "chip",      "name": "先端ロジック・製造", "l": "製" },
+        { "key": "memory",    "name": "メモリ",             "l": "記" },
+        { "key": "equip",     "name": "装置・材料",         "l": "装" },
+        { "key": "photonics", "name": "光電融合・光通信",   "l": "光" },
+        { "key": "policy",    "name": "政策・地政学",       "l": "政" },
+        { "key": "market",    "name": "市場・業績",         "l": "市" }
+      ]
+    },
+    {
+      "key": "bio",
+      "name": "創薬・バイオテクノロジー",
+      "short": "創薬・バイオ",
+      "eyebrow": "Drug Discovery · Biotech",
+      "cats": [
+        { "key": "approval", "name": "承認・新薬",         "l": "承" },
+        { "key": "trial",    "name": "臨床試験",           "l": "試" },
+        { "key": "modality", "name": "新技術・AI創薬",     "l": "技" },
+        { "key": "deal",     "name": "提携・買収・資金",   "l": "資" },
+        { "key": "policy",   "name": "薬価・規制",         "l": "政" },
+        { "key": "japan",    "name": "国内企業・研究",     "l": "日" }
+      ]
+    },
+    {
+      "key": "energy",
+      "name": "エネルギー・核融合",
+      "short": "エネルギー",
+      "eyebrow": "Energy · Fusion",
+      "cats": [
+        { "key": "fusion",  "name": "核融合",             "l": "融" },
+        { "key": "nuclear", "name": "原子力・SMR",        "l": "原" },
+        { "key": "renew",   "name": "再エネ・蓄電池",     "l": "再" },
+        { "key": "grid",    "name": "電力需給・送電",     "l": "電" },
+        { "key": "fuel",    "name": "燃料・水素",         "l": "燃" },
+        { "key": "policy",  "name": "政策・価格",         "l": "政" }
+      ]
+    },
+    {
+      "key": "defense",
+      "name": "防衛",
+      "short": "防衛",
+      "eyebrow": "Defense · Security",
+      "cats": [
+        { "key": "policy",   "name": "予算・政策",         "l": "政" },
+        { "key": "industry", "name": "防衛産業・企業",     "l": "産" },
+        { "key": "tech",     "name": "技術・宇宙・サイバー", "l": "技" },
+        { "key": "alliance", "name": "同盟・国際情勢",     "l": "国" },
+        { "key": "export",   "name": "装備移転・共同開発", "l": "移" }
+      ]
+    }
+  ]
+}

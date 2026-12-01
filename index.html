@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>5分で読むテーマNews</title>
+<meta name="description" content="半導体・光電融合、創薬・バイオ、エネルギー・核融合、防衛。読みたいテーマを選んで今すぐ調べる、5分で読める日本語ダイジェスト。">
+<meta name="theme-color" content="#1d2b3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="テーマNews">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: one narrow reading column — theme tabs, masthead with "check now", then the selected theme's latest edition. */
+:root{
+  --bg:#f2f3f1; --paper:#fdfdfb; --ink:#1d2b3a; --muted:#5f6b74; --line:#d9ddd8;
+  --accent:#2b5f8f; --accent-soft:#e1eaf3; --sky:#2b5f8f;
+  --c1:#2b5f8f; --c2:#2f7a56; --c3:#b0661f; --c4:#7a4bb3; --c5:#b0482f; --c6:#4f6b7a;
+  --f-display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12181e; --paper:#1a222a; --ink:#e8ecee; --muted:#9aa6ae; --line:#2a343d;
+  --accent:#8ab8e0; --accent-soft:#1f2f3e; --sky:#8ab8e0;
+  --c1:#8ab8e0; --c2:#7fc59a; --c3:#e8b46c; --c4:#b892e8; --c5:#f0a47c; --c6:#a8bcc8;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12181e; --paper:#1a222a; --ink:#e8ecee; --muted:#9aa6ae; --line:#2a343d;
+  --accent:#8ab8e0; --accent-soft:#1f2f3e; --sky:#8ab8e0;
+  --c1:#8ab8e0; --c2:#7fc59a; --c3:#e8b46c; --c4:#b892e8; --c5:#f0a47c; --c6:#a8bcc8;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.85;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+a{color:var(--sky)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+.progress{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;height:4px;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));background:var(--line)}
+.progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .15s linear}
+
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:14px;font-size:13px}
+.back{color:var(--ink);text-decoration:none;font-weight:700;font-size:13px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;line-height:1.4}
+.back:hover{border-color:var(--ink)}
+
+/* theme tabs */
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media (min-width:560px){.tabs{grid-template-columns:repeat(4,1fr)}}
+.tab{font:inherit;font-weight:700;font-size:14px;line-height:1.4;text-align:left;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;padding:10px 12px;cursor:pointer;min-width:0}
+.tab small{display:block;font-weight:500;font-size:11.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab[aria-selected="true"] small{color:var(--bg);opacity:.75}
+
+.mast{display:flex;flex-direction:column;gap:10px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(28px,7.5vw,40px);line-height:1.25;margin:0;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:14px}
+.meta b{color:var(--ink);font-weight:700}
+.loadrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:999px;padding:12px 22px;background:var(--ink);color:var(--bg);cursor:pointer;display:inline-flex;gap:8px;align-items:center;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);padding:11px 18px}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn .ic{display:none;width:16px;height:16px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%}
+.btn.spin .ic{display:inline-block;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.status{font-size:13px;color:var(--muted)}
+select{font:inherit;font-size:14px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 10px;max-width:100%}
+
+.howto{background:var(--accent-soft);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.7}
+.howto ol{margin:4px 0 0;padding-left:1.3em}
+.howto b{color:var(--accent)}
+
+.points{background:var(--accent-soft);border-radius:14px;padding:18px 18px 16px}
+.points h2{font-size:14px;letter-spacing:.08em;margin:0 0 8px;color:var(--accent)}
+.points ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:15px;line-height:1.7}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--co)}
+
+.stories{display:flex;flex-direction:column}
+.story{padding:22px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:40px 1fr;gap:0 14px}
+.story:first-child{border-top:0;padding-top:4px}
+.mark{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:16px;color:var(--paper);background:var(--co)}
+.story > div{min-width:0}
+.cohead{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.co{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--co)}
+.tag{font-size:11px;font-weight:700;letter-spacing:.04em;border:1.5px solid var(--muted);color:var(--muted);border-radius:4px;padding:0 6px;line-height:1.6}
+.story h3{font-family:var(--f-display);font-size:20px;line-height:1.45;margin:2px 0 10px;text-wrap:balance}
+.story p{margin:0 0 12px}
+.why{border-left:3px solid var(--co);padding:4px 0 4px 12px;font-size:14.5px}
+.why b,.jp b{color:var(--co);margin-right:6px}
+.jp{margin-top:10px;background:var(--accent-soft);border-radius:10px;padding:10px 12px;font-size:14.5px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;margin-top:12px;font-size:13px;color:var(--muted)}
+.done{font:inherit;font-size:13px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:4px 12px;cursor:pointer}
+.story.read .done{background:var(--co);border-color:var(--co);color:var(--paper)}
+.story.read h3,.story.read p{opacity:.6}
+
+.trend{border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:18px}
+.trend h2{font-family:var(--f-display);font-size:18px;margin:0 0 6px}
+.trend p{margin:0;font-size:15px}
+.cal h2{font-size:14px;letter-spacing:.08em;color:var(--muted);margin:0 0 6px}
+.cal ul{list-style:none;margin:0;padding:0}
+.cal li{display:grid;grid-template-columns:8.5em 1fr;gap:10px;padding:10px 0;border-top:1px dashed var(--line);font-size:14.5px;align-items:baseline}
+.cal time{font-family:var(--f-mono);font-size:13px;color:var(--accent);font-variant-numeric:tabular-nums}
+.cal span{min-width:0}
+.cal span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--co);margin-right:8px}
+.empty{background:var(--paper);border:1px dashed var(--line);border-radius:14px;padding:24px;color:var(--muted);text-align:center}
+.note{font-size:12.5px;color:var(--muted);line-height:1.7}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"><span id="bar"></span></div>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="https://pecpec37-gift.github.io/portal/">← TomTom TOWNSへ戻る</a>
+    <span class="status" id="clock"></span>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="テーマを選ぶ" id="tabs"></div>
+
+  <header class="mast">
+    <div class="eyebrow" id="eyebrow">Theme News</div>
+    <h1 id="title">5分で読むテーマNews</h1>
+    <div class="meta" id="meta"><span>読み込み中…</span></div>
+    <div class="loadrow">
+      <a class="btn" id="check" href="#" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"></span>今すぐcheck</a>
+      <button class="btn ghost" id="load" type="button">届いた版を確認</button>
+      <select id="past" aria-label="過去の版を選ぶ" hidden></select>
+    </div>
+    <div class="howto" id="howto" hidden>
+      GitHubの画面が開きます。<ol>
+        <li>右側の <b>Run workflow</b> を押す</li>
+        <li>テーマで <b id="howtoName"></b> を選ぶ</li>
+        <li>緑の <b>Run workflow</b> を押す</li>
+      </ol>5〜10分ほどで新しい版が届きます。このページは開いたままで大丈夫です（自動で確認します）。
+    </div>
+    <div class="status" id="status" role="status"></div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="empty">読み込んでいます…</div>
+  </main>
+
+  <p class="note">このページは個人の情報収集用に、公開されている報道や発表をもとに日本語でまとめたものです。どの企業・団体の公式サイトでもありません。投資・医療などの助言ではありません。数字や予定は各出典で確認してください。</p>
+</div>
+
+<script>
+(function(){
+  const REPO = "pecpec37-gift/Theme-News";
+  const NEWS_BASE = "https://raw.githubusercontent.com/" + REPO + "/news/";
+  const RUN_URL = "https://github.com/" + REPO + "/actions/workflows/check.yml";
+  const COLORS = ["--c1","--c2","--c3","--c4","--c5","--c6"];
+  const POLL_MS = 60000, POLL_MAX = 20;
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const safeUrl = u => /^https?:\/\//i.test(String(u||"")) ? u : "#";
+  const store = {
+    get(k){ try{ return JSON.parse(localStorage.getItem(k) || "null"); }catch(e){ return null; } },
+    set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  };
+  const artId = it => { const t = String((it && it.headline) || "") + "|" + String((it && it.url) || ""); let h = 5381; for(let i=0;i<t.length;i++){ h = ((h << 5) + h + t.charCodeAt(i)) >>> 0; } return h.toString(36); };
+
+  let THEMES = [], theme = null, CO = {}, ORDER = [];
+  let list = [], current = null, filter = "all", pollTimer = null, pollLeft = 0, pollFrom = null;
+  const cache = {};
+
+  function tick(){
+    const d = new Date();
+    $("clock").textContent = d.toLocaleDateString("ja-JP",{month:"long",day:"numeric",weekday:"short"}) + " " +
+      d.toLocaleTimeString("ja-JP",{hour:"2-digit",minute:"2-digit"});
+  }
+  tick(); setInterval(tick, 30000);
+
+  async function getJSON(url){
+    const r = await fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now(), {cache:"no-store"});
+    if(!r.ok) throw new Error(String(r.status));
+    return r.json();
+  }
+
+  function renderTabs(){
+    $("tabs").innerHTML = THEMES.map(t => `<button class="tab" type="button" role="tab" data-k="${esc(t.key)}" aria-selected="${theme && t.key===theme.key}">${esc(t.short)}<small>${esc(t.cats.map(c=>c.name).slice(0,3).join("・"))}</small></button>`).join("");
+  }
+  $("tabs").addEventListener("click", ev => {
+    const b = ev.target.closest(".tab");
+    if(b && (!theme || b.dataset.k !== theme.key)) selectTheme(b.dataset.k);
+  });
+
+  function selectTheme(key){
+    theme = THEMES.find(t => t.key === key) || THEMES[0];
+    CO = {}; ORDER = theme.cats.map(c => c.key);
+    theme.cats.forEach((c,i) => CO[c.key] = {n:c.name, l:c.l, v:COLORS[i % COLORS.length]});
+    store.set("theme", theme.key);
+    if(location.hash !== "#" + theme.key) history.replaceState(null, "", "#" + theme.key);
+    filter = store.get("filter:" + theme.key) || "all";
+    current = null; list = [];
+    stopPoll();
+    $("eyebrow").textContent = theme.eyebrow;
+    $("title").innerHTML = "5分で読む<br>" + esc(theme.name);
+    document.title = theme.short + "｜5分で読むテーマNews";
+    $("howtoName").textContent = theme.name;
+    $("howto").hidden = true;
+    $("check").href = RUN_URL;
+    $("past").hidden = true;
+    $("status").textContent = "";
+    $("meta").innerHTML = "<span>読み込み中…</span>";
+    $("main").innerHTML = '<div class="empty">読み込んでいます…</div>';
+    renderTabs();
+    load(false);
+  }
+
+  async function getEdition(id){
+    const k = theme.key + "/" + id;
+    if(!cache[k]) cache[k] = await getJSON(NEWS_BASE + "data/" + theme.key + "/editions/" + id + ".json");
+    return cache[k];
+  }
+  const readKey = () => "read:" + theme.key + ":" + (current ? current.id : "");
+
+  function render(){
+    const e = current; if(!e) return;
+    const all = e.items || [];
+    if(filter !== "all" && !all.some(it => it.cat === filter)) filter = "all";
+    const items = all.filter(it => filter === "all" || it.cat === filter);
+    const read = store.get(readKey()) || [];
+    $("meta").innerHTML = `<span><b>${esc(e.label)}</b></span><span>対象期間 ${esc(e.coverage)}</span><span>約${esc(e.minutes || 5)}分</span><span>${all.length}本</span>`;
+
+    const present = ORDER.filter(k => all.some(it => it.cat === k));
+    const chips = [`<button class="chip" type="button" data-f="all" aria-pressed="${filter==="all"}">すべて</button>`]
+      .concat(present.map(k => `<button class="chip" type="button" data-f="${k}" aria-pressed="${filter===k}" style="--co:var(${CO[k].v})"><span class="dot"></span>${esc(CO[k].n)}</button>`)).join("");
+
+    const stories = items.map(it => {
+      const c = CO[it.cat] || {n:it.cat,l:"?",v:"--muted"};
+      const idx = all.indexOf(it);
+      const isRead = read.includes(artId(it));
+      return `<article class="story${isRead?" read":""}" style="--co:var(${c.v})">
+        <div class="mark" aria-hidden="true">${esc(c.l)}</div>
+        <div>
+          <div class="cohead"><span class="co">${esc(c.n)}</span>${it.tag ? `<span class="tag">${esc(it.tag)}</span>` : ""}</div>
+          <h3>${esc(it.headline)}</h3>
+          <p>${esc(it.body)}</p>
+          <div class="why"><b>ポイント</b>${esc(it.why)}</div>
+          ${it.jp ? `<div class="jp"><b>日本との関係</b>${esc(it.jp)}</div>` : ""}
+          <div class="foot"><span>出典：<a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener">${esc(it.src)}</a></span>
+          <button class="done" type="button" data-i="${idx}">${isRead?"読んだ ✓":"読んだ"}</button></div>
+        </div></article>`;
+    }).join("");
+
+    const cal = (e.calendar||[]).map(x => `<li style="--co:var(${(CO[x.cat]||{v:"--muted"}).v})"><time>${esc(x.when)}</time><span>${esc(x.what)}</span></li>`).join("");
+
+    $("main").innerHTML = `
+      <section class="points" aria-label="この版のポイント">
+        <h2>まずはこれだけ</h2>
+        <ol>${(e.points||[]).map(p => `<li>${esc(p)}</li>`).join("")}</ol>
+      </section>
+      <nav class="chips" aria-label="ジャンルで絞り込む">${chips}</nav>
+      <section class="stories">${stories}</section>
+      ${e.trend ? `<section class="trend"><h2>${esc(e.trend.title)}</h2><p>${esc(e.trend.body)}</p></section>` : ""}
+      ${cal ? `<section class="cal"><h2>今後の予定（日本時間）</h2><ul>${cal}</ul></section>` : ""}`;
+    onScroll();
+  }
+
+  $("main").addEventListener("click", ev => {
+    const chip = ev.target.closest(".chip");
+    if(chip){ filter = chip.dataset.f; store.set("filter:" + theme.key, filter); render(); return; }
+    const done = ev.target.closest(".done");
+    if(done){
+      const id = artId((current.items || [])[Number(done.dataset.i)]), k = readKey();
+      const r = new Set(store.get(k) || []);
+      r.has(id) ? r.delete(id) : r.add(id);
+      store.set(k, [...r]); render();
+    }
+  });
+
+  function fillPast(){
+    const sel = $("past");
+    if(list.length < 2){ sel.hidden = true; return; }
+    sel.innerHTML = list.map(x => `<option value="${esc(x.id)}"${current && x.id===current.id?" selected":""}>${esc(x.label)}</option>`).join("");
+    sel.hidden = false;
+  }
+  $("past").addEventListener("change", async ev => {
+    try{ current = await getEdition(ev.target.value); render(); window.scrollTo({top:0}); }
+    catch(e){ $("status").textContent = "この版を読み込めませんでした。"; }
+  });
+
+  async function load(manual){
+    const key = theme.key, btn = $("load");
+    btn.disabled = true;
+    const before = current && current.id;
+    try{
+      let idx;
+      try{ idx = await getJSON(NEWS_BASE + "data/" + key + "/index.json"); }
+      catch(e){ if(e.message === "404") idx = {editions:[]}; else throw e; }
+      if(key !== theme.key) return;
+      list = (idx.editions || []).filter(x => x && x.id).sort((a,b) => a.id < b.id ? 1 : -1);
+      if(!list.length){
+        $("meta").innerHTML = "<span>まだ版がありません</span>";
+        $("main").innerHTML = `<div class="empty">「${esc(theme.name)}」の版はまだありません。上の「今すぐcheck」から最初の版を作れます。</div>`;
+        if(manual) $("status").textContent = "まだ届いていません（" + nowHM() + " 確認）";
+        return;
+      }
+      delete cache[key + "/" + list[0].id];
+      current = await getEdition(list[0].id);
+      if(key !== theme.key) return;
+      if(pollFrom !== null && current.id !== pollFrom){
+        stopPoll(); $("howto").hidden = true;
+        $("status").textContent = "新しい版が届きました（" + current.label + "）";
+      }else if(manual){
+        $("status").textContent = (before && before === current.id ? "新しい版はまだありません（" : "最新の版を表示しています（") + nowHM() + " 確認）";
+      }
+      render(); fillPast();
+    }catch(err){
+      $("status").textContent = "読み込めませんでした。通信状態を確認して、もう一度押してください。";
+      if(!current) $("meta").innerHTML = "<span>オフライン</span>";
+    }finally{
+      btn.disabled = false;
+    }
+  }
+  const nowHM = () => new Date().toLocaleTimeString("ja-JP",{hour:"2-digit",minute:"2-digit"});
+  $("load").addEventListener("click", () => load(true));
+
+  // "今すぐcheck": open GitHub's run page, then watch for the new edition.
+  $("check").addEventListener("click", () => {
+    $("howto").hidden = false;
+    stopPoll();
+    pollFrom = current ? current.id : "";
+    pollLeft = POLL_MAX;
+    $("check").classList.add("spin");
+    $("status").textContent = "新しい版を待っています…（1分ごとに自動で確認）";
+    pollTimer = setInterval(async () => {
+      if(--pollLeft < 0){ stopPoll(); $("status").textContent = "まだ届いていません。GitHubの実行状況を確認するか、少し待ってから「届いた版を確認」を押してください。"; return; }
+      await load(false);
+    }, POLL_MS);
+  });
+  function stopPoll(){
+    if(pollTimer) clearInterval(pollTimer);
+    pollTimer = null; pollFrom = null;
+    $("check").classList.remove("spin");
+  }
+
+  function onScroll(){
+    const h = document.documentElement.scrollHeight - innerHeight;
+    $("bar").style.width = (h > 0 ? Math.min(100, scrollY / h * 100) : 0) + "%";
+  }
+  addEventListener("scroll", onScroll, {passive:true});
+  document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible" && theme) load(false); });
+  addEventListener("hashchange", () => { const k = location.hash.slice(1); if(theme && k && k !== theme.key) selectTheme(k); });
+
+  (async function init(){
+    try{
+      THEMES = (await getJSON("themes.json")).themes || [];
+    }catch(e){
+      $("main").innerHTML = '<div class="empty">テーマ一覧を読み込めませんでした。再読み込みしてください。</div>';
+      return;
+    }
+    selectTheme(location.hash.slice(1) || store.get("theme") || THEMES[0].key);
+  })();
+})();
+</script>
+</body>
+</html>

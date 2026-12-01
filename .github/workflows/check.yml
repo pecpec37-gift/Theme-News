@@ -1,0 +1,106 @@
+name: 今すぐcheck
+
+on:
+  workflow_dispatch:
+    inputs:
+      theme:
+        description: "テーマを選んでください"
+        required: true
+        type: choice
+        options:
+          - 半導体・光電融合
+          - 創薬・バイオテクノロジー
+          - エネルギー・核融合
+          - 防衛
+
+permissions:
+  contents: write
+  id-token: write
+
+# Runs for different themes queue up instead of racing each other on the news branch.
+concurrency:
+  group: theme-news-publish
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: アプリ本体（main）を取得
+        uses: actions/checkout@v4
+        with:
+          path: app
+
+      - name: news ブランチがあるか確認
+        id: br
+        run: |
+          if git -C app ls-remote --exit-code --heads origin news >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: news ブランチを取得
+        if: steps.br.outputs.exists == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: news
+          path: work
+
+      - name: news ブランチを新しく作る（初回だけ）
+        if: steps.br.outputs.exists != 'true'
+        uses: actions/checkout@v4
+        with:
+          path: work
+      - if: steps.br.outputs.exists != 'true'
+        working-directory: work
+        run: |
+          git checkout --orphan news
+          git rm -rf --quiet . || true
+          git clean -fdxq
+
+      - name: 指示文を組み立てる
+        id: task
+        env:
+          THEME: ${{ inputs.theme }}
+        run: |
+          mkdir -p task
+          python3 app/scripts/build_prompt.py app "$THEME" task/prompt.md >> "$GITHUB_OUTPUT"
+          {
+            d="EOF_$(openssl rand -hex 8)"
+            echo "prompt<<$d"
+            cat task/prompt.md
+            echo "$d"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Claude がニュースを調べて版を書く
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: ${{ steps.task.outputs.prompt }}
+          claude_args: >-
+            --max-turns 80
+            --allowedTools "WebSearch,WebFetch,Read,Write,Edit,Glob,Grep,Bash(python3:*),Bash(ls:*),Bash(date:*)"
+
+      - name: 検証して一覧を更新
+        run: |
+          mkdir -p "work/data/${{ steps.task.outputs.key }}/editions"
+          python3 app/scripts/publish.py app work "${{ steps.task.outputs.key }}" "${{ steps.task.outputs.id }}" "${{ steps.task.outputs.label }}"
+
+      - name: news ブランチに push
+        working-directory: work
+        env:
+          MSG: "テーマNews ${{ steps.task.outputs.name }} ${{ steps.task.outputs.label }}を追加"
+        run: |
+          git config user.name "pecpec37-gift"
+          git config user.email "pecpec37@gmail.com"
+          git add data
+          git commit -q -m "$MSG"
+          if ! git push origin HEAD:news; then
+            git fetch origin news
+            git rebase origin/news
+            git push origin HEAD:news
+          fi
+          echo "### ${{ steps.task.outputs.name }}：${{ steps.task.outputs.label }} を配信しました" >> "$GITHUB_STEP_SUMMARY"
