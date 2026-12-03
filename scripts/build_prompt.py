@@ -26,6 +26,10 @@ now_txt = f"{now.year}年{now.month}月{now.day}日（{wd}）{now.hour}:{now.min
 
 cats = "\n".join(f"- {c['key']}（{c['name']}）" for c in theme["cats"])
 body = (app / "prompts" / f"{theme['key']}.md").read_text(encoding="utf-8").strip()
+# Themes in a group (e.g. "海外から見た日本") share a base prompt placed before their own.
+if theme.get("base"):
+    base = (app / "prompts" / f"{theme['base']}.md").read_text(encoding="utf-8").strip()
+    body = base + "\n\n" + body
 text = (app / "prompts" / "common.md").read_text(encoding="utf-8")
 for k, v in {
     "{{KEY}}": theme["key"],

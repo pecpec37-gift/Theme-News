@@ -4,6 +4,7 @@
 
 - 公開URL: https://pecpec37-gift.github.io/Theme-News/
 - テーマ: 半導体・光電融合 / 創薬・バイオテクノロジー / エネルギー・核融合 / 防衛
+- 海外から見た日本: 米国発信 / 中国発信 / 台湾発信 / 韓国発信 / 欧州発信 / 東南アジア発信 の日本に関するニュース（その国・地域の媒体や政府発表だけを出典にします）
 
 **どの企業・団体の公式サイトでもありません。** 公開されている報道や発表だけをもとに作成しています。投資・医療などの助言ではありません。
 
@@ -27,6 +28,7 @@
 - `themes.json` … テーマとジャンル（アプリ・検査・指示文の共通の定義）
 - `prompts/common.md` … 全テーマ共通の指示文とJSONの形
 - `prompts/<テーマ>.md` … テーマごとの調べ方と注意
+- `prompts/overseas.md` … 「海外から見た日本」6テーマ共通の方針（themes.json の `"base": "overseas"` で各地域の指示文の前に入る）
 - `scripts/build_prompt.py` / `scripts/publish.py` … 指示文の組み立てと、版の検査・一覧更新
 - テーマを増やすときは `themes.json` に追加し、`prompts/<key>.md` を作り、`check.yml` の `options` にテーマ名を足す
 

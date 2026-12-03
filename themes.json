@@ -6,13 +6,38 @@
       "short": "半導体",
       "eyebrow": "Semiconductor · Photonics",
       "cats": [
-        { "key": "chip",      "name": "先端ロジック・製造", "l": "製" },
-        { "key": "memory",    "name": "メモリ",             "l": "記" },
-        { "key": "equip",     "name": "装置・材料",         "l": "装" },
-        { "key": "photonics", "name": "光電融合・光通信",   "l": "光" },
-        { "key": "policy",    "name": "政策・地政学",       "l": "政" },
-        { "key": "market",    "name": "市場・業績",         "l": "市" }
-      ]
+        {
+          "key": "chip",
+          "name": "先端ロジック・製造",
+          "l": "製"
+        },
+        {
+          "key": "memory",
+          "name": "メモリ",
+          "l": "記"
+        },
+        {
+          "key": "equip",
+          "name": "装置・材料",
+          "l": "装"
+        },
+        {
+          "key": "photonics",
+          "name": "光電融合・光通信",
+          "l": "光"
+        },
+        {
+          "key": "policy",
+          "name": "政策・地政学",
+          "l": "政"
+        },
+        {
+          "key": "market",
+          "name": "市場・業績",
+          "l": "市"
+        }
+      ],
+      "group": "テーマ"
     },
     {
       "key": "bio",
@@ -20,13 +45,38 @@
       "short": "創薬・バイオ",
       "eyebrow": "Drug Discovery · Biotech",
       "cats": [
-        { "key": "approval", "name": "承認・新薬",         "l": "承" },
-        { "key": "trial",    "name": "臨床試験",           "l": "試" },
-        { "key": "modality", "name": "新技術・AI創薬",     "l": "技" },
-        { "key": "deal",     "name": "提携・買収・資金",   "l": "資" },
-        { "key": "policy",   "name": "薬価・規制",         "l": "政" },
-        { "key": "japan",    "name": "国内企業・研究",     "l": "日" }
-      ]
+        {
+          "key": "approval",
+          "name": "承認・新薬",
+          "l": "承"
+        },
+        {
+          "key": "trial",
+          "name": "臨床試験",
+          "l": "試"
+        },
+        {
+          "key": "modality",
+          "name": "新技術・AI創薬",
+          "l": "技"
+        },
+        {
+          "key": "deal",
+          "name": "提携・買収・資金",
+          "l": "資"
+        },
+        {
+          "key": "policy",
+          "name": "薬価・規制",
+          "l": "政"
+        },
+        {
+          "key": "japan",
+          "name": "国内企業・研究",
+          "l": "日"
+        }
+      ],
+      "group": "テーマ"
     },
     {
       "key": "energy",
@@ -34,13 +84,38 @@
       "short": "エネルギー",
       "eyebrow": "Energy · Fusion",
       "cats": [
-        { "key": "fusion",  "name": "核融合",             "l": "融" },
-        { "key": "nuclear", "name": "原子力・SMR",        "l": "原" },
-        { "key": "renew",   "name": "再エネ・蓄電池",     "l": "再" },
-        { "key": "grid",    "name": "電力需給・送電",     "l": "電" },
-        { "key": "fuel",    "name": "燃料・水素",         "l": "燃" },
-        { "key": "policy",  "name": "政策・価格",         "l": "政" }
-      ]
+        {
+          "key": "fusion",
+          "name": "核融合",
+          "l": "融"
+        },
+        {
+          "key": "nuclear",
+          "name": "原子力・SMR",
+          "l": "原"
+        },
+        {
+          "key": "renew",
+          "name": "再エネ・蓄電池",
+          "l": "再"
+        },
+        {
+          "key": "grid",
+          "name": "電力需給・送電",
+          "l": "電"
+        },
+        {
+          "key": "fuel",
+          "name": "燃料・水素",
+          "l": "燃"
+        },
+        {
+          "key": "policy",
+          "name": "政策・価格",
+          "l": "政"
+        }
+      ],
+      "group": "テーマ"
     },
     {
       "key": "defense",
@@ -48,11 +123,278 @@
       "short": "防衛",
       "eyebrow": "Defense · Security",
       "cats": [
-        { "key": "policy",   "name": "予算・政策",         "l": "政" },
-        { "key": "industry", "name": "防衛産業・企業",     "l": "産" },
-        { "key": "tech",     "name": "技術・宇宙・サイバー", "l": "技" },
-        { "key": "alliance", "name": "同盟・国際情勢",     "l": "国" },
-        { "key": "export",   "name": "装備移転・共同開発", "l": "移" }
+        {
+          "key": "policy",
+          "name": "予算・政策",
+          "l": "政"
+        },
+        {
+          "key": "industry",
+          "name": "防衛産業・企業",
+          "l": "産"
+        },
+        {
+          "key": "tech",
+          "name": "技術・宇宙・サイバー",
+          "l": "技"
+        },
+        {
+          "key": "alliance",
+          "name": "同盟・国際情勢",
+          "l": "国"
+        },
+        {
+          "key": "export",
+          "name": "装備移転・共同開発",
+          "l": "移"
+        }
+      ],
+      "group": "テーマ"
+    },
+    {
+      "key": "from_us",
+      "name": "米国発信の日本に関するニュース",
+      "short": "米国発",
+      "eyebrow": "From the U.S. · On Japan",
+      "group": "海外から見た日本",
+      "sub": "NYT・WSJ・ブルームバーグ…",
+      "base": "overseas",
+      "cats": [
+        {
+          "key": "diplomacy",
+          "name": "外交・安全保障",
+          "l": "外"
+        },
+        {
+          "key": "politics",
+          "name": "日本の政治・政策",
+          "l": "政"
+        },
+        {
+          "key": "economy",
+          "name": "経済・企業・市場",
+          "l": "経"
+        },
+        {
+          "key": "industry",
+          "name": "技術・産業",
+          "l": "技"
+        },
+        {
+          "key": "society",
+          "name": "社会・文化・観光",
+          "l": "社"
+        },
+        {
+          "key": "view",
+          "name": "社説・論評",
+          "l": "論"
+        }
+      ]
+    },
+    {
+      "key": "from_cn",
+      "name": "中国発信の日本に関するニュース",
+      "short": "中国発",
+      "eyebrow": "From China · On Japan",
+      "group": "海外から見た日本",
+      "sub": "新華社・人民日報・財新…",
+      "base": "overseas",
+      "cats": [
+        {
+          "key": "diplomacy",
+          "name": "外交・安全保障",
+          "l": "外"
+        },
+        {
+          "key": "politics",
+          "name": "日本の政治・政策",
+          "l": "政"
+        },
+        {
+          "key": "economy",
+          "name": "経済・企業・市場",
+          "l": "経"
+        },
+        {
+          "key": "industry",
+          "name": "技術・産業",
+          "l": "技"
+        },
+        {
+          "key": "society",
+          "name": "社会・文化・観光",
+          "l": "社"
+        },
+        {
+          "key": "view",
+          "name": "社説・論評",
+          "l": "論"
+        }
+      ]
+    },
+    {
+      "key": "from_tw",
+      "name": "台湾発信の日本に関するニュース",
+      "short": "台湾発",
+      "eyebrow": "From Taiwan · On Japan",
+      "group": "海外から見た日本",
+      "sub": "中央社・聯合報・自由時報…",
+      "base": "overseas",
+      "cats": [
+        {
+          "key": "diplomacy",
+          "name": "外交・安全保障",
+          "l": "外"
+        },
+        {
+          "key": "politics",
+          "name": "日本の政治・政策",
+          "l": "政"
+        },
+        {
+          "key": "economy",
+          "name": "経済・企業・市場",
+          "l": "経"
+        },
+        {
+          "key": "industry",
+          "name": "技術・産業",
+          "l": "技"
+        },
+        {
+          "key": "society",
+          "name": "社会・文化・観光",
+          "l": "社"
+        },
+        {
+          "key": "view",
+          "name": "社説・論評",
+          "l": "論"
+        }
+      ]
+    },
+    {
+      "key": "from_kr",
+      "name": "韓国発信の日本に関するニュース",
+      "short": "韓国発",
+      "eyebrow": "From Korea · On Japan",
+      "group": "海外から見た日本",
+      "sub": "聯合ニュース・朝鮮日報…",
+      "base": "overseas",
+      "cats": [
+        {
+          "key": "diplomacy",
+          "name": "外交・安全保障",
+          "l": "外"
+        },
+        {
+          "key": "politics",
+          "name": "日本の政治・政策",
+          "l": "政"
+        },
+        {
+          "key": "economy",
+          "name": "経済・企業・市場",
+          "l": "経"
+        },
+        {
+          "key": "industry",
+          "name": "技術・産業",
+          "l": "技"
+        },
+        {
+          "key": "society",
+          "name": "社会・文化・観光",
+          "l": "社"
+        },
+        {
+          "key": "view",
+          "name": "社説・論評",
+          "l": "論"
+        }
+      ]
+    },
+    {
+      "key": "from_eu",
+      "name": "欧州発信の日本に関するニュース",
+      "short": "欧州発",
+      "eyebrow": "From Europe · On Japan",
+      "group": "海外から見た日本",
+      "sub": "FT・BBC・ロイター・独仏紙…",
+      "base": "overseas",
+      "cats": [
+        {
+          "key": "diplomacy",
+          "name": "外交・安全保障",
+          "l": "外"
+        },
+        {
+          "key": "politics",
+          "name": "日本の政治・政策",
+          "l": "政"
+        },
+        {
+          "key": "economy",
+          "name": "経済・企業・市場",
+          "l": "経"
+        },
+        {
+          "key": "industry",
+          "name": "技術・産業",
+          "l": "技"
+        },
+        {
+          "key": "society",
+          "name": "社会・文化・観光",
+          "l": "社"
+        },
+        {
+          "key": "view",
+          "name": "社説・論評",
+          "l": "論"
+        }
+      ]
+    },
+    {
+      "key": "from_sea",
+      "name": "東南アジア発信の日本に関するニュース",
+      "short": "東南アジア発",
+      "eyebrow": "From Southeast Asia · On Japan",
+      "group": "海外から見た日本",
+      "sub": "CNA・Straits Times…",
+      "base": "overseas",
+      "cats": [
+        {
+          "key": "diplomacy",
+          "name": "外交・安全保障",
+          "l": "外"
+        },
+        {
+          "key": "politics",
+          "name": "日本の政治・政策",
+          "l": "政"
+        },
+        {
+          "key": "economy",
+          "name": "経済・企業・市場",
+          "l": "経"
+        },
+        {
+          "key": "industry",
+          "name": "技術・産業",
+          "l": "技"
+        },
+        {
+          "key": "society",
+          "name": "社会・文化・観光",
+          "l": "社"
+        },
+        {
+          "key": "view",
+          "name": "社説・論評",
+          "l": "論"
+        }
       ]
     }
   ]

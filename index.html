@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>5分で読むテーマNews</title>
-<meta name="description" content="半導体・光電融合、創薬・バイオ、エネルギー・核融合、防衛。読みたいテーマを選んで今すぐ調べる、5分で読める日本語ダイジェスト。">
+<meta name="description" content="半導体・光電融合、創薬・バイオ、エネルギー・核融合、防衛、そして海外（米国・中国・台湾・韓国・欧州・東南アジア）から見た日本。読みたいテーマを選んで今すぐ調べる、5分で読める日本語ダイジェスト。">
 <meta name="theme-color" content="#1d2b3a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -52,9 +52,13 @@ a{color:var(--sky)}
 .back{color:var(--ink);text-decoration:none;font-weight:700;font-size:13px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;line-height:1.4}
 .back:hover{border-color:var(--ink)}
 
-/* theme tabs */
+/* theme tabs, in groups (テーマ / 海外から見た日本) */
+.tabgroups{display:flex;flex-direction:column;gap:14px}
+.tabgroup h2{font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--muted);margin:0 0 6px}
 .tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 @media (min-width:560px){.tabs{grid-template-columns:repeat(4,1fr)}}
+.tabs.n3{grid-template-columns:repeat(3,1fr)}
+.tabs.n3 .tab{padding:9px 10px}
 .tab{font:inherit;font-weight:700;font-size:14px;line-height:1.4;text-align:left;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;padding:10px 12px;cursor:pointer;min-width:0}
 .tab small{display:block;font-weight:500;font-size:11.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -128,7 +132,7 @@ select{font:inherit;font-size:14px;color:var(--ink);background:var(--paper);bord
     <span class="status" id="clock"></span>
   </div>
 
-  <div class="tabs" role="tablist" aria-label="テーマを選ぶ" id="tabs"></div>
+  <nav class="tabgroups" aria-label="テーマを選ぶ" id="tabs"></nav>
 
   <header class="mast">
     <div class="eyebrow" id="eyebrow">Theme News</div>
@@ -191,7 +195,15 @@ select{font:inherit;font-size:14px;color:var(--ink);background:var(--paper);bord
   }
 
   function renderTabs(){
-    $("tabs").innerHTML = THEMES.map(t => `<button class="tab" type="button" role="tab" data-k="${esc(t.key)}" aria-selected="${theme && t.key===theme.key}">${esc(t.short)}<small>${esc(t.cats.map(c=>c.name).slice(0,3).join("・"))}</small></button>`).join("");
+    const groups = [];
+    THEMES.forEach(t => {
+      const g = t.group || "テーマ";
+      let x = groups.find(y => y.name === g);
+      if(!x) groups.push(x = {name:g, items:[]});
+      x.items.push(t);
+    });
+    const tab = t => `<button class="tab" type="button" role="tab" data-k="${esc(t.key)}" aria-selected="${theme && t.key===theme.key}">${esc(t.short)}<small>${esc(t.sub || t.cats.map(c=>c.name).slice(0,3).join("・"))}</small></button>`;
+    $("tabs").innerHTML = groups.map(g => `<div class="tabgroup">${groups.length > 1 ? `<h2>${esc(g.name)}</h2>` : ""}<div class="tabs${g.items.length % 3 === 0 && g.items.length % 4 !== 0 ? " n3" : ""}" role="tablist" aria-label="${esc(g.name)}">${g.items.map(tab).join("")}</div></div>`).join("");
   }
   $("tabs").addEventListener("click", ev => {
     const b = ev.target.closest(".tab");
