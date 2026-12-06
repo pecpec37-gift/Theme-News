@@ -1,0 +1,86 @@
+{
+  "id": "2026-12-07-0759",
+  "theme": "semicon",
+  "label": "12月7日（月）7:59版",
+  "coverage": "11月中旬〜12月6日（直近の新しい話題が少ないため、期間を広げています）",
+  "minutes": 5,
+  "points": [
+    "今週12/9はBroadcomの決算とSEMICON Japanが重なり、AI半導体と装置の勢いを測る一週間になる",
+    "Rapidusの2ナノ量産が2028年3月にずれ込む可能性があるとの報道が出た（会社の確認はなし）",
+    "NTTなどが進める光電融合デバイスは、2026年度の製品化に向けた計画の段階",
+    "メモリは需給が逼迫しており、2027年にかけてHBMの価格見通しが引き上げられている"
+  ],
+  "items": [
+    {
+      "cat": "market",
+      "tag": "決算予定",
+      "headline": "Broadcom、12/9にAI好調の決算発表へ",
+      "body": "米Broadcomは、2026年度第4四半期の決算を12月9日（日本時間では10日朝）に発表すると公表しています。前回の第3四半期は売上が前年比86%増の296億ドル、AI向け半導体は167億ドルでした。会社は今期の売上を約348億ドル、AI向けを約217億ドルと見込み、2027年にはAI関連売上を約1,150億ドルに倍増できる供給を確保したと説明しています。いずれも会社の見通しで、実績ではありません。",
+      "why": "AI向けの専用チップや通信用チップの需要が、どこまで続くかを測る目安になる決算です。",
+      "jp": "光通信部品や装置など、日本の関連企業の受注見通しにも影響しうる。",
+      "src": "Broadcom（投資家向け発表）、Constellation Research",
+      "url": "https://finviz.com/news/418980/broadcom-inc-to-announce-fourth-quarter-and-fiscal-year-2026-financial-results-on-wednesday-december-9-2026"
+    },
+    {
+      "cat": "chip",
+      "tag": "報道（未確認）",
+      "headline": "Rapidus、2ナノ量産が2028年3月にずれ込むとの報道",
+      "body": "Digitimesが11月、国策の新興半導体メーカーRapidusの2ナノ（回路の細かさを示す世代）量産が、当初の2027年度後半から2028年3月ごろに遅れる可能性があると報じたと伝えられています。会社側の公式な確認は見つかっていません。同社は2026年2月に約17億ドル規模の資金を調達し、60社超と商談中で、約10社に見積もりを出したとされます。契約の確定は多くありません。",
+      "why": "量産時期と顧客の獲得が、巨額の公的支援を受ける事業の成否を左右します。",
+      "jp": "政府が最大の株主となっており、税金の使い道として注目される。",
+      "src": "TrendForce、Tom's Hardware ほか",
+      "url": "https://www.trendforce.com/news/2026-03-02/news-rapidus-reportedly-secures-%C2%A5167-6b-private-funding-60-customers-in-talks-10-receive-preliminary-quotes/"
+    },
+    {
+      "cat": "memory",
+      "tag": "予測",
+      "headline": "HBMの2027年価格見通し、TrendForceが引き上げ",
+      "body": "調査会社TrendForceは9月末、AI向けの高性能メモリ（HBM）について、供給の逼迫と高価な最新世代HBM4の比率上昇を理由に、2027年の価格見通しを引き上げました。平均単価は前年比で121%上がると予測しています。別の報道では、2026年10〜12月の一般的なDRAM契約価格は前期比で10〜15%上昇する見通しです。いずれも調査会社の予測で、確定値ではありません。",
+      "why": "メモリの値上がりは、サーバーやスマホなど機器のコストにも波及します。",
+      "jp": "キオクシアなど国内メーカーや、パソコン・家電の価格にも関わる。",
+      "src": "TrendForce、TechNews",
+      "url": "https://finance.technews.tw/2026/12/01/north-american-csp-additional-orders-drive-3q26-dram-industry-revenue-increase-24-5-qoq/"
+    },
+    {
+      "cat": "photonics",
+      "tag": "計画（製品化前）",
+      "headline": "NTT、光電融合デバイスを2026年度に製品化へ",
+      "body": "NTTは2025年10月、Broadcomなどと協力し、サーバー内部の電気信号の一部を光に置き換える「光電融合デバイス」を2026年度に投入する計画を示しました。社長は2026年を「光電融合元年」と位置づけています。ただし、これらは製品化の計画であり、実際の導入規模はこれからです。CPO（チップ近くでの光通信）は業界全体でも、規格や製造の歩留まりに課題が残るとの分析があります。",
+      "why": "AIの電力消費が急増する中、光で伝送の電力を減らす手段として期待されています。",
+      "jp": "日本発の構想が、量産と商用サービスの段階に進めるかが焦点。",
+      "src": "INTERNET Watch、Siemens EDA ブログ",
+      "url": "https://internet.watch.impress.co.jp/docs/news/2053692.html"
+    },
+    {
+      "cat": "equip",
+      "tag": "開幕前",
+      "headline": "SEMICON Japan、12/9から50回目の開催",
+      "body": "半導体装置・材料の国際展示会「SEMICON Japan 2026」が、12月9日から11日まで東京ビッグサイトで開かれます。主催のSEMIによると、今回が50回目で、新しい企画も用意されています。装置や材料メーカー、AI・省エネ関連の技術が集まる場で、各社の新製品や業界の見通しが示されると見られます。",
+      "why": "業界の関心が、AI向けや省電力技術にどう向かっているかが見える場です。",
+      "jp": "国内の装置・材料メーカーが多く参加する、日本の半導体産業の定例行事。",
+      "src": "SEMI",
+      "url": "https://www.semi.org/en/semi-press-release/semicon-japan-2026-marks-50th-edition-with-launch-of-new-techleadersarena"
+    }
+  ],
+  "trend": {
+    "title": "流れ：AI需要が、メモリ・光・装置まで押し上げる",
+    "body": "Broadcomの強気な見通しやHBMの価格上昇は、AI向けの投資が当面続くという見方を映しています。一方でRapidusや光電融合のように、計画から量産へ進む段階の課題も目立ちます。"
+  },
+  "calendar": [
+    {
+      "when": "12/9（水）〜12/11（金）",
+      "what": "SEMICON Japan 2026（東京ビッグサイト）",
+      "cat": "equip"
+    },
+    {
+      "when": "12/10（木）朝",
+      "what": "Broadcomの第4四半期決算（米国時間12/9の市場終了後）",
+      "cat": "market"
+    },
+    {
+      "when": "12/10（木）ごろ",
+      "what": "TSMCの11月売上高の公表（例年10日前後）",
+      "cat": "market"
+    }
+  ]
+}
