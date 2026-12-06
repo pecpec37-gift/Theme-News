@@ -152,6 +152,84 @@
       "group": "テーマ"
     },
     {
+      "key": "quantum",
+      "name": "量子コンピュータ",
+      "short": "量子",
+      "eyebrow": "Quantum Computing",
+      "group": "テーマ",
+      "cats": [
+        {
+          "key": "hardware",
+          "name": "ハードウェア・方式",
+          "l": "機"
+        },
+        {
+          "key": "software",
+          "name": "アルゴリズム・応用",
+          "l": "応"
+        },
+        {
+          "key": "crypto",
+          "name": "量子暗号・耐量子暗号",
+          "l": "暗"
+        },
+        {
+          "key": "company",
+          "name": "企業・資金・業績",
+          "l": "企"
+        },
+        {
+          "key": "policy",
+          "name": "政策・国家戦略",
+          "l": "政"
+        },
+        {
+          "key": "japan",
+          "name": "国内の研究・企業",
+          "l": "日"
+        }
+      ]
+    },
+    {
+      "key": "crypto",
+      "name": "仮想通貨（暗号資産）",
+      "short": "仮想通貨",
+      "eyebrow": "Crypto Assets",
+      "group": "テーマ",
+      "cats": [
+        {
+          "key": "market",
+          "name": "相場・市場",
+          "l": "市"
+        },
+        {
+          "key": "regulation",
+          "name": "規制・税制",
+          "l": "規"
+        },
+        {
+          "key": "institution",
+          "name": "金融機関・ETF",
+          "l": "金"
+        },
+        {
+          "key": "tech",
+          "name": "技術・ブロックチェーン",
+          "l": "技"
+        },
+        {
+          "key": "security",
+          "name": "事件・セキュリティ",
+          "l": "安"
+        },
+        {
+          "key": "japan",
+          "name": "国内の取引所・企業",
+          "l": "日"
+        }
+      ]
+    },
+    {
       "key": "from_us",
       "name": "米国発信の日本に関するニュース",
       "short": "米国発",
