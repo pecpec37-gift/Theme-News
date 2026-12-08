@@ -1,0 +1,80 @@
+{
+  "id": "2026-12-09-0611",
+  "theme": "quantum",
+  "label": "12月9日（水）6:11版",
+  "coverage": "12月2日〜12月7日（新着が少ないため期間を広げています）",
+  "minutes": 5,
+  "points": [
+    "Quantinuumが、GPUで誤りを即時に直しながら計算する実験を公表（企業発表）",
+    "Rigettiが300mmウェハーでの量産に向けた製造契約を発表",
+    "英国の公的調達でInfleqtionが1,000量子ビット機の開発を受注",
+    "アラブ首長国連邦（UAE）は重要インフラの15%超で耐量子暗号への移行が進行中と発表"
+  ],
+  "items": [
+    {
+      "cat": "hardware",
+      "tag": "企業発表・論文公開",
+      "headline": "Quantinuum、GPUで誤りを即時修正",
+      "body": "米Quantinuumは12月2日、98量子ビットの自社機Helios上で、誤り訂正（計算ミスを見つけて直す仕組み）をNVIDIAのGPUでリアルタイムに行いながら論理計算を動かしたと発表した。30個の物理量子ビットで8個の論理量子ビットを作る符号などを使ったという。別の試験では、GPUの処理で1層あたりの論理誤り率が10.79%から0.719%へ約15分の1になったとする。論文はarXivに公開されたが、査読済みかは確認できず、「初」という主張も同社自身のものだ。",
+      "why": "誤り訂正を実時間で回せるかは、実用機への最大の関門の一つ。ただし完成機は同社計画で2029年のApolloで、今回は部品段階。",
+      "jp": "日本の国産機開発でも、誤り訂正とGPU・スパコンとの連携が焦点になる。",
+      "src": "The Quantum Insider",
+      "url": "https://thequantuminsider.com/2026/12/02/quantinuum-real-time-gpu-decoding-quantum-computation/"
+    },
+    {
+      "cat": "company",
+      "tag": "正式発表",
+      "headline": "Rigetti、300mmウェハーで量産へ契約",
+      "body": "超伝導方式のRigettiは、量子チップ専門の製造会社Anderonと、米ニューヨーク州オールバニの300mmウェハー（大型の半導体基板）ラインを使う製造契約を結んだ。Anderonの設計キットで初のチップ設計を完了したことも明かした。AnderonはCHIPS法（米国の半導体支援法）で10億ドルの支援を受けたとされる。一方、契約金額、生産量、時期、チップの性能や歩留まりは公表されていない。",
+      "why": "量子ビットを増やすには、半導体のような量産工程が欠かせない。製造体制づくりが競争の軸になりつつある。",
+      "jp": "日本の量子チップ製造の体制づくりを考える際の比較材料になる。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/anderon-and-rigetti-computing-sign-300mm-wafer-manufacturing-agreement-following-first-processor-tapeout/"
+    },
+    {
+      "cat": "policy",
+      "tag": "受注・計画",
+      "headline": "英国の公的調達、Infleqtionが1,000量子ビット機を受注",
+      "body": "英国政府の調達事業ProQureの第1段階で、中性原子方式のInfleqtionが約1,400万ポンド（約1.8億ドル）の契約を得た。英国内に1,000量子ビット級の機械をつくる計画で、材料・創薬・耐量子暗号の検証が対象だ。完成時期は示されておらず、第2段階の資金や2030年以降の調達は第1段階の成果しだいという条件付きである。数字は同社発表に基づき、第三者による性能データはない。",
+      "why": "政府が「買い手」として複数方式を支える動き。量子ビット数だけでなく誤り訂正の達成度が問われる。",
+      "jp": "国が先に需要をつくる英国型は、日本の調達政策の参考になる。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/infleqtion-wins-14-million-18-2-million-usd-uk-proqure-contract-to-build-1000-qubit-dual-species-neutral-atom-system/"
+    },
+    {
+      "cat": "crypto",
+      "tag": "政府発表・移行中",
+      "headline": "UAE、重要インフラの15%超が耐量子暗号へ移行中",
+      "body": "アブダビ政府は、耐量子暗号（将来の量子コンピュータでも破られにくい暗号）への移行準備事業を、同国の機関QuantumGateと始めた。まず各機関が使っている暗号を洗い出し、危険度を評価して段階的な移行計画を作る。UAEのサイバー安全保障評議会は、重要インフラの15%超が移行作業中だと述べた。ただし「移行中」であり完了ではなく、期限や予算は示されていない。",
+      "why": "暗号の入れ替えは年単位の作業で、量子機の完成を待たず政府が動き始めている例。",
+      "jp": "日本の政府・金融機関も、暗号の棚卸しから始める段階にある。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/abu-dhabi-launches-government-post-quantum-readiness-program-with-quantumgate-as-uae-transitions-over-15-of-critical-infrastructure/"
+    },
+    {
+      "cat": "company",
+      "tag": "契約・計画",
+      "headline": "IonQ、米ユタ州に100量子ビット機を導入へ",
+      "body": "IonQは、ユタ州のクラウド事業者Notch Computeと3年契約を結んだ。イオントラップ方式の100量子ビット機Tempoを2027年後半に設置し、量子鍵配送（量子の性質で暗号の鍵を安全に届ける技術）網や光時計も導入する。商用・公共分野の最大20の利用例を半年かけて検討する。契約額や性能の数字は非公表で、実機の稼働はまだ先の計画段階だ。",
+      "why": "大学や国の施設だけでなく、民間のデータセンターへ量子機を置く動きが出てきた。",
+      "jp": "スパコン・クラウド事業者が量子機を併設する形は、国内でも参考になる。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/ionq-and-notch-compute-sign-three-year-agreement-to-deploy-100-qubit-tempo-system-qkd-network-and-optical-clock-in-utah/"
+    },
+    {
+      "cat": "policy",
+      "tag": "計画",
+      "headline": "ロシア国営ロスアトム、量子クラウドを2027年開始へ",
+      "body": "ロシアの国営企業ロスアトムは、量子計算の学習・利用向けクラウド基盤を2027年に始める計画を示した。ソフトや模擬環境、国産プロセッサーを一つの窓口で使えるようにする。同社によると国産の試作機は7台、うち3台が70量子ビット超という。ただし今回の披露はシミュレーターでの試験で、実機の誤り率や性能は公表されていない。国営系の発表が中心で、独立した検証はない。",
+      "why": "各国が自前の量子基盤づくりを競っている一例。実力は性能データが出るまで見極めが必要。",
+      "jp": "輸出管理や国際連携を考える際の、各国の動向として押さえたい。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/rosatom-to-launch-national-cloud-platform-for-quantum-computing-and-training-in-2027/"
+    }
+  ],
+  "trend": {
+    "title": "流れ：量子ビット数より「誤り訂正」と「作る体制」",
+    "body": "今回は、誤りをその場で直す技術、ウェハーでの量産、政府による買い上げなど、実用機に必要な土台づくりの話が目立った。多くは企業や政府の計画・発表であり、性能の第三者検証は今後の課題だ。"
+  },
+  "calendar": []
+}
