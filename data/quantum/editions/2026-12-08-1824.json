@@ -1,0 +1,91 @@
+{
+  "id": "2026-12-08-1824",
+  "theme": "quantum",
+  "label": "12月8日（火）18:24版",
+  "coverage": "12月2日〜12月7日",
+  "minutes": 5,
+  "points": [
+    "米NSAが、量子コンピュータ時代に備えた新しい暗号への移行を「今すぐ加速せよ」と勧告した",
+    "英国が量子コンピュータ開発11社に総額140百万ポンド超を配分。5つの方式を同じ物差しで比べる",
+    "IonQが英国向けに256量子ビット機を製造へ。ただし数字は目標で、実証済みではない",
+    "NECが中性原子方式のQuEraと提携の覚書。創薬・材料での活用を探る段階"
+  ],
+  "items": [
+    {
+      "cat": "crypto",
+      "tag": "正式発表（勧告）",
+      "headline": "NSA、耐量子暗号への移行を急ぐよう勧告",
+      "body": "米国家安全保障局（NSA）は12月2日、国家安全保障システムの運用者や納入業者に対し、量子コンピュータでも破られにくい新方式の暗号（耐量子暗号）への移行を直ちに加速するよう求める勧告を出した。通信の暗号の棚卸し、TLS1.3と新方式の鍵交換への更新、証明書の再発行など6項目を挙げる。新しい期限は示していないが、2027年1月1日から新規調達はCNSA2.0準拠が必須となる。",
+      "why": "盗んだ暗号文を将来解読する「今盗んで後で解く」攻撃への警戒が背景。民間企業の調達や取引先要件にも波及しうる。",
+      "jp": "米政府と取引する日本企業は、暗号の棚卸しと調達要件の確認が早めに必要。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/nsa-advises-immediate-acceleration-of-post-quantum-cryptography-transition-ahead-of-2027-cnsa-2-0-procurement-mandate/"
+    },
+    {
+      "cat": "policy",
+      "tag": "計画・第1段階",
+      "headline": "英国、量子機11社に140百万ポンド超を配分",
+      "body": "英政府は12月5日、量子コンピュータの調達計画「ProQure」の第1段階として、11社に合計140百万ポンド（約182百万ドル）超を配分すると発表した。超伝導、イオントラップ、中性原子、光、シリコンの5方式が対象で、試作機の開発と量産準備、第三者による評価用の試験環境づくりを進める。第1段階の成績しだいで、1社あたり最大75百万ポンドの第2段階に進める。",
+      "why": "どの方式が有望かを国が同じ基準で比べる試み。企業の自己申告に頼らず、性能を検証する仕組みになる。",
+      "jp": "日本の国家戦略でも、方式ごとの公的な評価基盤をどう作るかの参考になる。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/uk-government-awards-over-140-million-181-8-million-usd-across-11-quantum-computing-firms-under-proqure-phase-1/"
+    },
+    {
+      "cat": "hardware",
+      "tag": "企業発表・目標値",
+      "headline": "IonQ、英国に256量子ビット機を納入へ",
+      "body": "IonQは12月6日、ProQure第1段階で12.9百万ポンドの24か月契約を得たと発表した。英国立量子計算センターに、256量子ビットのイオントラップ式「OCTET」を設置する計画だ。同社は2量子ビット操作の精度99.99％などを目標に掲げるが、これは目標値で、OCTETでの実証結果ではない。第2段階に進めるかは今後の評価しだい。",
+      "why": "量子ビット数だけでなく誤り率が焦点。目標値が実機で達成されるかを、公的施設で第三者が確かめる流れになる。",
+      "jp": "日本の研究機関も、公開運用を通じた性能検証が信頼につながる点が参考になる。",
+      "src": "Quantum Computing Report（IonQ発表の紹介）",
+      "url": "https://quantumcomputingreport.com/ionq-wins-12-9-million-16-7-million-usd-uk-proqure-contract-to-build-256-qubit-octet-system-at-nqcc/"
+    },
+    {
+      "cat": "japan",
+      "tag": "覚書（MOU）",
+      "headline": "NEC、QuEraと中性原子方式で提携の覚書",
+      "body": "NECと米QuEra Computingは12月7日、産業向けの量子コンピュータ活用とAIとの連携を共同で検討する覚書を結んだと報じられた。最初の対象は創薬と材料開発で、QuEraの中性原子方式の機械が特定の問題に向くかを測る。誤り訂正を備えた機械に向けた回路の工夫も共同で進める。法的拘束力のない覚書で、期間や金額は示されていない。",
+      "why": "国内大手が複数方式を試し、使い道を見極めようとする動き。実用化の前に、応用の下準備を進める段階といえる。",
+      "jp": "QuEraは東京で拠点を持ち、国内産業との共同研究を広げる考え。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/nec-and-quera-computing-sign-mou-to-explore-hybrid-ai-and-neutral-atom-quantum-applications/"
+    },
+    {
+      "cat": "company",
+      "tag": "資金調達",
+      "headline": "加Nord Quantique、64百万ドル調達",
+      "body": "カナダの量子企業Nord Quantiqueは12月7日、シリーズAの第2回締め切りを終え、調達総額が64百万ドルになったと発表した。企業評価額は14億ドル。調達の9割超はカナダの投資家で、別にカナダ政府から16百万ドルの支援も受ける。超伝導の部品の中に誤り訂正を組み込む方式で、同社は2030年までの誤り耐性機の実現を目指すとしている。これは同社の計画である。",
+      "why": "誤り訂正を効率よく行う設計への資金流入を示す。ただし実機での成果は今後の検証が必要。",
+      "jp": "評価額の高さは期待の表れで、技術の成熟度とは別に見る必要がある。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/nord-quantique-expands-series-a-financing-to-us64-million-at-us1-4-billion-valuation/"
+    },
+    {
+      "cat": "crypto",
+      "tag": "業界の声明",
+      "headline": "欧州QKD9社「耐量子暗号と併用を」",
+      "body": "欧州の量子鍵配送（QKD）企業9社は12月7日、公共機関や重要インフラに対し、QKDを耐量子暗号と併用して導入するよう求める共同声明を出した。危険性の高いシステムは2030年まで、全体は2035年までの移行完了や、QKD機器の認証の加速などを挙げる。欧州委員会が11月25日に出した量子法案や、米国の勧告への反応とされる。販売側の立場からの主張である点に注意。",
+      "why": "QKDは光の性質で鍵を安全に届ける技術。ソフト更新で済む耐量子暗号との役割分担が議論になっている。",
+      "jp": "日本でもQKDの実用ネットワークがあり、両者の使い分けは今後の課題。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/nine-european-qkd-developers-issue-joint-statement-urging-hybrid-qkd-and-pqc-deployment-for-digital-sovereignty/"
+    }
+  ],
+  "trend": {
+    "title": "流れ：国が「検証」と「移行」を主導し始めた",
+    "body": "英国は5方式の機械を公的施設で比べ、米国は暗号の移行を急がせている。どちらも、企業の期待や宣伝ではなく、国が基準を作って確かめ、備えさせる方向だ。実用化の時期は各社の計画にとどまり、実証が次の焦点になる。"
+  },
+  "calendar": [
+    {
+      "when": "12月中（開始予定）",
+      "what": "英国ProQureでORCA社が光方式の機械の構築を開始する計画",
+      "cat": "policy"
+    },
+    {
+      "when": "1/1（金）",
+      "what": "米国でCNSA2.0準拠が国家安全保障システムの新規調達で必須に",
+      "cat": "crypto"
+    }
+  ]
+}
