@@ -1,0 +1,115 @@
+{
+  "id": "2026-12-14-0724",
+  "theme": "quantum",
+  "label": "12月14日（月）7:24版",
+  "coverage": "12月11日〜12月12日（新着が少ないため前の版以降の話題に絞っています）",
+  "minutes": 5,
+  "points": [
+    "Googleの「量子優位」実験を、普通のCPUで再現したとする研究が登場（査読前）",
+    "オランダの研究チームが、ゲルマニウム量子ビットを同一チップ上で動かし、もつれ（量子特有の結びつき）まで確認",
+    "エジプトが初の国家量子戦略を公表。2035年までの耐量子暗号への移行も視野",
+    "オランダが量子・半導体の8事業に1,550万ユーロ超を支援。米Maybellは日本向けも含む冷却装置の販売提携を発表"
+  ],
+  "items": [
+    {
+      "cat": "software",
+      "tag": "プレプリント（査読前）",
+      "headline": "Googleの量子優位の実験、CPUで再現と主張",
+      "body": "スペインと米国の研究者が、Googleの量子コンピュータ「Willow」による2025年の実験（量子エコー）の結果を、普通のCPUで再現できたとする論文を公開した。強く結びついた一部の量子ビットだけを正確に計算し、残りは統計的に扱う方法だという。65量子ビットの設定でも、1回路あたり約151秒で計算できたと報告している。Googleは当時、この実験を第三者が検証できる量子優位の例として示していた。ただし論文は査読前で、Googleの反応は確認できていない。",
+      "why": "「量子が古典を超えた」という主張は、新しい計算法の登場で見直されることがあり、慎重な見方が欠かせない。",
+      "jp": "量子の成果を読む際は、査読と第三者の検証の有無に注目したい。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/researchers-reproduce-googles-65-qubit-quantum-echoes-benchmark-on-a-standard-cpu-using-coherent-core-simulation/"
+    },
+    {
+      "cat": "hardware",
+      "tag": "査読済み論文",
+      "headline": "ゲルマニウム量子ビットを移動させ、もつれも確認",
+      "body": "オランダのQuTechの研究チームが、同じチップ上の2つの領域の間で、電子の「スピン」を使った量子ビットを移動させる技術を示し、科学誌Nature Nanotechnologyに発表した。複数の操作を4本の共通の制御線でまとめて動かせる設計で、配線を減らせる点が特徴だ。2つの領域の間でもつれを作ることにも成功した。ただしもつれの正確さは生の値で61〜67％、誤りの補正後で82〜92％にとどまり、実用にはさらなる改善が必要だ。",
+      "why": "量子ビットを増やすには配線の簡素化が課題で、その解決策の一つになりうる。",
+      "jp": "半導体技術を生かせる方式として、国内の研究にも関わる分野。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/qutech-demonstrates-shared-control-spin-shuttling-and-inter-register-entanglement-in-germanium/"
+    },
+    {
+      "cat": "hardware",
+      "tag": "企業の測定結果",
+      "headline": "量子制御装置とGPUの通信、約6マイクロ秒に",
+      "body": "量子制御装置を作るQblox社は、同社の装置とNVIDIAの小型スパコン「DGX Spark」を専用の接続技術でつないだ際の往復の通信時間を、中央値で約6.1マイクロ秒（100万分の6秒ほど）と発表した。誤り訂正では、量子ビットの状態を素早く読み取りGPUで計算して戻す必要があり、通信の遅れが小さいほど有利になる。一方で最大値は10〜15マイクロ秒に伸びた。これは同社の測定で、独立した検証はなく、実際の誤り訂正が動いたわけでもない。",
+      "why": "誤り訂正を実用化するには、量子機とGPUを高速につなぐ基盤が欠かせない。",
+      "jp": "国内のスパコン連携計画でも、こうした接続技術が鍵になる。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/qblox-reports-6-1-microsecond-gpu-round-trip-latency-with-nvidia-nvqlink-and-dgx-spark/"
+    },
+    {
+      "cat": "policy",
+      "tag": "正式発表",
+      "headline": "エジプトが初の国家量子戦略を公表",
+      "body": "エジプトの通信・情報技術省は、2027〜2030年を対象とする初の国家量子戦略を公表した。ガバナンス、人材、実証事業、インフラ、デジタル安全の5本柱で、2030年までに9つの実証、300人の学生・社会人の育成、政府機関の30％の耐量子暗号への移行などを目標に掲げる。耐量子暗号への切り替えは2035年まで続く計画だ。専用の予算額は示されていないと報じられている。",
+      "why": "量子の国家戦略が先進国以外にも広がり、暗号の移行も政策の柱になっている。",
+      "jp": "日本の官民が暗号移行を進める際の国際的な比較材料になる。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/egypt-releases-national-quantum-technology-strategy-2027-2030-across-13-initiatives-and-five-strategic-pillars/"
+    },
+    {
+      "cat": "policy",
+      "tag": "公的支援",
+      "headline": "オランダ、量子・半導体の8事業に1,550万ユーロ超",
+      "body": "オランダ研究評議会（NWO）とHolland High Techは、量子技術と半導体の接続技術を進める8つの共同事業に、合計1,550万ユーロ超（約1,670万ドル）を支援する。公的資金は1,200万ユーロ超で、企業などが約350万ユーロを負担する。中身は、33量子ビットの超伝導プロセッサーで誤り訂正を試す計画、中性原子の大規模化、チップ型の原子時計などだ。",
+      "why": "小さな額でも、誤り訂正や製造技術など基盤に絞った支援が各国で続いている。",
+      "jp": "日本でも装置・部材企業との連携が重要になる分野。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/nwo-and-holland-high-tech-commit-over-e15-5-million-16-7-million-usd-across-seven-quantum-and-semiconductor-projects/"
+    },
+    {
+      "cat": "japan",
+      "tag": "提携",
+      "headline": "米Maybell、日本向けも含め冷却装置の販売で提携",
+      "body": "量子コンピュータを極低温に冷やす「希釈冷凍機」を作る米Maybell Quantumが、韓国のSDT社と販売・設置の提携を結んだと12月12日に発表した。韓国では独占販売、日本・マレーシア・台湾では地域の販売パートナーになる。SDTは日本に拠点を持ち、日本に置く量子システム向けの冷却装置としてMaybell製を優先的に使うとしている。設置や研修などの支援も行う。",
+      "why": "量子機の普及に伴い、冷却装置など周辺機器の供給網も整いつつある。",
+      "jp": "日本の量子機の設置・保守でも海外の冷却装置の存在感が増す可能性。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/maybell-quantum-and-sdt-sign-distribution-and-system-integration-agreement-for-korea-japan-malaysia-and-taiwan/"
+    }
+  ],
+  "trend": {
+    "title": "流れ：成果の「検証」と「土台づくり」",
+    "body": "Googleの実験を巡る再現の試みは、量子の優位性が検証で見直され続ける現状を示す。一方で、GPUとの接続や冷却装置、国の戦略など、実用化の土台づくりも各地で進んでいる。"
+  },
+  "calendar": [],
+  "quiz": [
+    {
+      "q": "Googleの量子実験を再現したとする論文の現在の状況は？",
+      "choices": [
+        "査読前のプレプリント",
+        "すでに雑誌で査読済み",
+        "Googleが正式に認めた",
+        "国の機関が認定した"
+      ],
+      "answer": 0,
+      "exp": "記事では、CPUで再現したとする論文は査読前のプレプリントで、Googleの反応も確認できていません。量子優位の主張は検証が続きます。"
+    },
+    {
+      "q": "QuTechの研究で、もつれの正確さについて正しいのは？",
+      "choices": [
+        "ほぼ100％だった",
+        "生の値で61〜67％だった",
+        "50％を下回った",
+        "測定されなかった"
+      ],
+      "answer": 1,
+      "exp": "生の値は61〜67％、補正後は82〜92％でした。いずれも50％の基準は超えましたが、実用にはさらに改善が必要です。"
+    },
+    {
+      "q": "エジプトの国家量子戦略に含まれる内容は？",
+      "choices": [
+        "2035年までの耐量子暗号への移行",
+        "国産量子機の2027年稼働",
+        "専用予算5億ドルの確保",
+        "量子通信の禁止"
+      ],
+      "answer": 0,
+      "exp": "戦略は2027〜2030年が対象で、耐量子暗号への切り替えは2035年まで続く計画です。専用予算額は示されていません。"
+    }
+  ]
+}
