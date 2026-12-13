@@ -160,7 +160,7 @@ select{font:inherit;font-size:14px;color:var(--ink);background:var(--paper);bord
     <h1 id="title">5分で読むテーマNews</h1>
     <div class="meta" id="meta"><span>読み込み中…</span></div>
     <div class="loadrow">
-      <a class="btn" id="check" href="#" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"></span>今すぐcheck</a>
+      <a class="btn" id="check" href="#" target="_blank" rel="noopener" hidden><span class="ic" aria-hidden="true"></span>今すぐcheck</a>
       <button class="btn ghost" id="load" type="button">届いた版を確認</button>
       <select id="past" aria-label="過去の版を選ぶ" hidden></select>
     </div>
@@ -200,6 +200,8 @@ select{font:inherit;font-size:14px;color:var(--ink);background:var(--paper);bord
 <script>
 (function(){
   const REPO = "pecpec37-gift/Theme-News";
+  let ADMIN = false;
+  try{ ADMIN = new URLSearchParams(location.search).get("admin") === "1" || (new URLSearchParams(location.search).get("admin") !== "0" && localStorage.getItem("admin:theme-news") === "1"); }catch(e){}
   const NEWS_BASE = "https://raw.githubusercontent.com/" + REPO + "/news/";
   const RUN_URL = "https://github.com/" + REPO + "/actions/workflows/check.yml";
   const COLORS = ["--c1","--c2","--c3","--c4","--c5","--c6"];
@@ -357,7 +359,7 @@ select{font:inherit;font-size:14px;color:var(--ink);background:var(--paper);bord
       list = (idx.editions || []).filter(x => x && x.id).sort((a,b) => a.id < b.id ? 1 : -1);
       if(!list.length){
         $("meta").innerHTML = "<span>まだ版がありません</span>";
-        $("main").innerHTML = `<div class="empty">「${esc(theme.name)}」の版はまだありません。上の「今すぐcheck」から最初の版を作れます。</div>`;
+        $("main").innerHTML = `<div class="empty">「${esc(theme.name)}」の版はまだありません。${ADMIN ? "上の「今すぐcheck」から最初の版を作れます。" : "新しい版が届くまでお待ちください。"}</div>`;
         if(manual) $("status").textContent = "まだ届いていません（" + nowHM() + " 確認）";
         return;
       }
@@ -449,6 +451,15 @@ select{font:inherit;font-size:14px;color:var(--ink);background:var(--paper);bord
   document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible" && theme) load(false); });
   addEventListener("hashchange", () => { const k = location.hash.slice(1); if(theme && k && k !== theme.key) selectTheme(k); });
 
+  /* 管理者だけ「今すぐcheck」を表示：?admin=1 で有効、?admin=0 で解除（この端末だけに保存） */
+  (function(){
+    const q = new URLSearchParams(location.search).get("admin");
+    try{
+      if(q === "1") localStorage.setItem("admin:theme-news", "1");
+      if(q === "0") localStorage.removeItem("admin:theme-news");
+    }catch(e){}
+    if(q !== null) history.replaceState(null, "", location.pathname + location.hash);
+  })();
   (async function init(){
     try{
       THEMES = (await getJSON("themes.json")).themes || [];
@@ -456,6 +467,7 @@ select{font:inherit;font-size:14px;color:var(--ink);background:var(--paper);bord
       $("main").innerHTML = '<div class="empty">テーマ一覧を読み込めませんでした。再読み込みしてください。</div>';
       return;
     }
+    $("check").hidden = !ADMIN;
     selectTheme(location.hash.slice(1) || store.get("theme") || THEMES[0].key);
   })();
 })();
