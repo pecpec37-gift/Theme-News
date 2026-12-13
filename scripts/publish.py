@@ -40,6 +40,23 @@ for i, c in enumerate(e.get("calendar") or []):
 if errors:
     sys.exit("invalid edition:\n- " + "\n- ".join(errors))
 
+# The quiz is a bonus: keep only well-formed questions, and never fail the edition over it.
+quiz = []
+for q in e.get("quiz") or []:
+    ch = q.get("choices") if isinstance(q, dict) else None
+    ok = (isinstance(q, dict) and isinstance(q.get("q"), str) and q["q"].strip()
+          and isinstance(ch, list) and len(ch) == 4 and all(isinstance(c, str) and c.strip() for c in ch)
+          and isinstance(q.get("answer"), int) and 0 <= q["answer"] <= 3
+          and isinstance(q.get("exp"), str))
+    if ok:
+        quiz.append({"q": q["q"], "choices": ch, "answer": q["answer"], "exp": q["exp"]})
+    else:
+        print(f"warning: dropped malformed quiz entry: {q!r}"[:300])
+if quiz:
+    e["quiz"] = quiz[:3]
+else:
+    e.pop("quiz", None)
+
 # Pin the fields the app relies on, then rewrite tidily.
 e["id"], e["theme"], e["label"] = eid, key, label
 e.setdefault("minutes", 5)

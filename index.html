@@ -121,12 +121,33 @@ select{font:inherit;font-size:14px;color:var(--ink);background:var(--paper);bord
 .cal span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--co);margin-right:8px}
 .empty{background:var(--paper);border:1px dashed var(--line);border-radius:14px;padding:24px;color:var(--muted);text-align:center}
 .note{font-size:12.5px;color:var(--muted);line-height:1.7}
+[hidden]{display:none!important}
+/* quiz */
+.quizcall{border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.quizcall h2{font-family:var(--f-display);font-size:18px;margin:0}
+.quizcall p{margin:0;font-size:14.5px;color:var(--muted)}
+.btn.sub{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.qcard{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.qno{font-family:var(--f-mono);font-size:13px;color:var(--accent);letter-spacing:.08em}
+.qtext{font-family:var(--f-display);font-size:20px;line-height:1.55;margin:0;text-wrap:pretty}
+.qchoices{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.qchoices button{font:inherit;font-size:15px;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 12px;cursor:pointer;display:flex;gap:10px;line-height:1.6}
+.qchoices button b{font-family:var(--f-mono);color:var(--muted);flex:0 0 auto}
+.qchoices button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.qchoices.shown button.ok{border-color:#2f8a5b;background:color-mix(in srgb,#2f8a5b 14%,var(--paper))}
+.qchoices.shown button.ok b{color:#2f8a5b}
+.reveal{font:inherit;font-weight:700;font-size:15px;border:1px dashed var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:10px;padding:12px;cursor:pointer;text-align:left}
+.answer{border-left:3px solid var(--accent);padding:4px 0 4px 12px;font-size:15px}
+.answer .ok{font-weight:700;margin-bottom:6px}
+.answer p{margin:0}
+.qnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.qdone{text-align:center;font-weight:700}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="progress" aria-hidden="true"><span id="bar"></span></div>
-<div class="wrap">
+<div class="wrap" id="view-news">
   <div class="top">
     <a class="back" href="https://pecpec37-gift.github.io/portal/">← TomTom TOWNSへ戻る</a>
     <span class="status" id="clock"></span>
@@ -158,6 +179,22 @@ select{font:inherit;font-size:14px;color:var(--ink);background:var(--paper);bord
   </main>
 
   <p class="note">このページは個人の情報収集用に、公開されている報道や発表をもとに日本語でまとめたものです。どの企業・団体の公式サイトでもありません。投資・医療などの助言ではありません。数字や予定は各出典で確認してください。</p>
+</div>
+
+<div class="wrap" id="view-quiz" hidden>
+  <div class="top">
+    <button class="btn sub" id="q-back-top" type="button" style="padding:8px 16px;font-size:13px;white-space:nowrap">← 朝Newsに戻る</button>
+    <span class="status" id="q-label" style="text-align:right"></span>
+  </div>
+  <header class="mast">
+    <div class="eyebrow">News Quiz</div>
+    <h1 style="font-size:clamp(26px,7vw,36px)">ニュースクイズ</h1>
+  </header>
+  <section class="qcard" id="q-card" aria-live="polite"></section>
+  <div class="qnav">
+    <button class="btn sub" id="q-back" type="button">朝Newsに戻る</button>
+    <button class="btn" id="q-next" type="button">次へ →</button>
+  </div>
 </div>
 
 <script>
@@ -279,11 +316,13 @@ select{font:inherit;font-size:14px;color:var(--ink);background:var(--paper);bord
       <nav class="chips" aria-label="ジャンルで絞り込む">${chips}</nav>
       <section class="stories">${stories}</section>
       ${e.trend ? `<section class="trend"><h2>${esc(e.trend.title)}</h2><p>${esc(e.trend.body)}</p></section>` : ""}
-      ${cal ? `<section class="cal"><h2>今後の予定（日本時間）</h2><ul>${cal}</ul></section>` : ""}`;
+      ${cal ? `<section class="cal"><h2>今後の予定（日本時間）</h2><ul>${cal}</ul></section>` : ""}
+      ${quizOf(e).length ? `<section class="quizcall"><h2>読んだら、クイズで確認</h2><p>この版のニュースから${quizOf(e).length}問。答えは「解答と解説を見る」で確かめられます。</p><button class="btn" type="button" data-quiz="1">クイズに挑戦する</button></section>` : ""}`;
     onScroll();
   }
 
   $("main").addEventListener("click", ev => {
+    if(ev.target.closest("[data-quiz]")){ openQuiz(); return; }
     const chip = ev.target.closest(".chip");
     if(chip){ filter = chip.dataset.f; store.set("filter:" + theme.key, filter); render(); return; }
     const done = ev.target.closest(".done");
@@ -360,6 +399,47 @@ select{font:inherit;font-size:14px;color:var(--ink);background:var(--paper);bord
     pollTimer = null; pollFrom = null;
     $("check").classList.remove("spin");
   }
+
+  /* ---------- quiz ---------- */
+  const quizOf = e => (Array.isArray(e && e.quiz) ? e.quiz : []).filter(q => q && q.q);
+  let qi = 0, picked = -1, shown = false, newsY = 0;
+  function qRender(){
+    const qs = quizOf(current), n = qs.length;
+    $("q-label").textContent = current ? current.label : "";
+    if(qi >= n){
+      $("q-card").innerHTML = `<p class="qdone">全${n}問おわりました。おつかれさまでした！</p>`;
+      $("q-next").textContent = "もう一度最初から"; return;
+    }
+    const q = qs[qi], ch = Array.isArray(q.choices) ? q.choices : [], L = "ABCD";
+    const ans = Number.isInteger(q.answer) ? q.answer : -1;
+    $("q-card").innerHTML = `
+      <div class="qno">第${qi+1}問 / ${n}問</div>
+      <p class="qtext">${esc(q.q)}</p>
+      ${ch.length ? `<ul class="qchoices${shown?" shown":""}">${ch.map((c,i) => `<li><button type="button" data-c="${i}" aria-pressed="${picked===i}" class="${i===ans?"ok":""}"><b>${L[i]||i+1}</b><span>${esc(c)}</span></button></li>`).join("")}</ul>` : ""}
+      <button class="reveal" type="button" id="q-reveal" aria-expanded="${shown}">${shown?"▲解答と解説を閉じる":"▼解答と解説を見る"}</button>
+      <div class="answer" ${shown?"":"hidden"}>
+        <div class="ok">正解：${ans>=0 && ch[ans] ? `${L[ans]}　${esc(ch[ans])}` : esc(q.a || "")}</div>
+        <p>${esc(q.exp || "")}</p>
+      </div>`;
+    $("q-next").textContent = qi === n-1 ? "おわる" : "次へ →";
+  }
+  function openQuiz(){
+    newsY = scrollY; qi = 0; picked = -1; shown = false; qRender();
+    $("view-news").hidden = true; $("view-quiz").hidden = false; scrollTo({top:0}); onScroll();
+  }
+  function closeQuiz(){
+    $("view-quiz").hidden = true; $("view-news").hidden = false; scrollTo({top:newsY}); onScroll();
+  }
+  $("q-card").addEventListener("click", ev => {
+    if(ev.target.closest("#q-reveal")){ shown = !shown; qRender(); return; }
+    const b = ev.target.closest("[data-c]"); if(b){ picked = Number(b.dataset.c); qRender(); }
+  });
+  $("q-next").addEventListener("click", () => {
+    const n = quizOf(current).length;
+    qi = qi >= n ? 0 : qi + 1; picked = -1; shown = false; qRender(); scrollTo({top:0});
+  });
+  $("q-back").addEventListener("click", closeQuiz);
+  $("q-back-top").addEventListener("click", closeQuiz);
 
   function onScroll(){
     const h = document.documentElement.scrollHeight - innerHeight;
