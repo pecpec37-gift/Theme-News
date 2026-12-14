@@ -1,0 +1,115 @@
+{
+  "id": "2026-12-15-0639",
+  "theme": "quantum",
+  "label": "12月15日（火）6:39版",
+  "coverage": "12月11日〜12月12日（新着が少ないため、前の版で扱っていない話題に絞っています）",
+  "minutes": 5,
+  "points": [
+    "欧州の研究支援「ERC」の助成が、イオンや中性原子を使う量子装置の研究に相次いで決まった（報道）",
+    "米QuEraの将来機「Libra」は、2028年にAmazon Braketで提供する計画と伝わった",
+    "ソフト企業Classiqが、回路を浅くする試験結果や金融計算の手法、ベトナムとの協力を発表",
+    "ミュンヘンの研究者が、光の共振器と中性原子を組み合わせた装置を実現したと報告"
+  ],
+  "items": [
+    {
+      "cat": "policy",
+      "tag": "助成決定（報道）",
+      "headline": "欧州ERC助成、量子装置の研究が相次ぎ採択",
+      "body": "欧州研究会議（ERC）の中堅研究者向け助成で、量子分野の採択が12月11〜12日に相次いで報じられました。パドヴァ大は約333万ユーロで、イオン100個の量子シミュレーターをつくる計画です。デルフト工科大とQuTechは、ゲルマニウムの量子ビットや誤り訂正向けの回路の研究に、合計で最大400万ユーロを得ました。ケンブリッジ大やインスブルック大は、量子ネットワークの研究が対象です。いずれも各大学の研究計画で、実用機の完成を意味するものではありません。",
+      "why": "国の予算で基礎研究を長く支える流れが続いており、方式の選択肢が広がる土台になります。",
+      "jp": "日本の大学や理研も、同じ方式で競合・協力する立場にあります。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/university-of-padua-awarded-e3-33-million-3-6-million-usd-erc-consolidator-grant-to-build-a-100-ion-quantum-simulator/"
+    },
+    {
+      "cat": "company",
+      "tag": "計画",
+      "headline": "QuEraの誤り耐性機「Libra」、2028年に提供予定",
+      "body": "米QuEraの量子アライアンスに、ドイツ拠点のRhymeQが加わりました。同社は、QuEraが計画する誤り耐性（計算ミスを自分で直せる）型の中性原子マシン「Libra」向けに、量子回路を書かずに使える作業手順を開発するといいます。報道によると、Libraは2028年にAmazonのクラウドサービスBraketで使えるようになる予定です。これはQuEraの計画であり、実現の時期は技術開発の進み具合しだいです。",
+      "why": "機械の完成前から、使い方のソフトや利用者を育てる動きが始まっています。",
+      "jp": "中性原子方式は国内でも分子研などが進めており、比較の材料になります。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/rhymeq-joins-quera-quantum-alliance-to-develop-circuit-free-workflows-for-fault-tolerant-neutral-atom-hardware/"
+    },
+    {
+      "cat": "hardware",
+      "tag": "研究報告",
+      "headline": "光の共振器と中性原子を一つの装置に統合",
+      "body": "ミュンヘンの研究者が、ルビジウム原子を光のピンセットで並べた配列に、光の共振器とリュードベリ状態（原子を大きくふくらませた状態）を組み合わせた装置を実現したと報じられました。目的は、小さな量子プロセッサーを光でつなぐ「モジュール型」の実現です。現時点では基礎実験の段階で、計算性能や誤り率の数字が示されたわけではありません。報道ベースの内容なので、論文での詳細確認が必要です。",
+      "why": "装置を小分けにしてつなぐ発想は、大規模化のカギの一つとされています。",
+      "jp": "国内の中性原子研究でも、規模拡大の方法として参考になります。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/munich-quantum-researchers-realize-cavity-coupled-rydberg-atom-array-for-modular-quantum-processors/"
+    },
+    {
+      "cat": "software",
+      "tag": "企業の試験結果",
+      "headline": "Classiq、回路の深さを62%減らしたと発表",
+      "body": "量子ソフトのClassiqは、ParityQCの技術を自社の回路自動設計に組み込み、8量子ビットの量子フーリエ変換という回路で、深さ（手順の段数）を62%減らしたと報じられました。段数が減ると、ノイズで結果が壊れにくくなります。別の発表では、金融向けの計算で必要な段数を約50分の1にできる部品も示しています。ただし、いずれも企業側の試験結果で、小さな規模の例です。第三者による検証はまだ確認できません。",
+      "why": "ハードの進歩だけでなく、ソフトの工夫でも使える範囲が広がります。",
+      "jp": "金融機関が量子計算を試す際の、準備の目安になります。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/classiq-and-parityqc-cut-quantum-fourier-transform-circuit-depth-by-62-in-connectivity-aware-compilation-benchmark/"
+    },
+    {
+      "cat": "policy",
+      "tag": "提携発表",
+      "headline": "ベトナムの国家量子計画にClassiqなどが協力",
+      "body": "Classiqとパートナー企業のInserimexは、ベトナム政府や学術機関と、同国の国家量子プログラムで協力すると発表しました。ソフトウェアの基盤づくり、人材育成、実機を使える環境の提供が柱です。前の版ではエジプトの国家戦略も取り上げており、新興国でも量子の取り組みが広がっています。具体的な予算額などは、確認できた範囲では示されていません。",
+      "why": "量子の人材育成が、各国の産業政策の一部になりつつあります。",
+      "jp": "アジアで協力先や市場が増えることは、日本企業の事業機会にも関わります。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/classiq-and-inserimex-partner-with-vietnam-government-and-academic-institutions-on-national-quantum-program/"
+    },
+    {
+      "cat": "hardware",
+      "tag": "実証段階",
+      "headline": "Qblox、AMDの処理装置と直結した制御を実演",
+      "body": "量子ビットを操作する制御装置を作るQbloxは、AMDと組み、制御装置を同社のプロセッサーのメモリーに直接つないで、結果に応じて次の操作を決める「フィードバック」を、マイクロ秒（100万分の1秒）単位で行う実演をしたと報じられました。誤り訂正では、測定から修正まで素早く処理する必要があります。前の版で触れたNVIDIAとの接続に続く発表で、特定企業に偏らない仕組みをうたっています。実用機での効果はこれからです。",
+      "why": "誤り訂正を実現するには、量子機と従来型計算機の高速な連携が欠かせません。",
+      "jp": "国産機の制御系にも同様の技術が求められます。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/qblox-and-amd-demonstrate-direct-to-memory-quantum-feedback-loop-with-vendor-neutral-runtime/"
+    }
+  ],
+  "trend": {
+    "title": "流れ：機械の完成前から、使い方と制御の土台づくりが進む",
+    "body": "QuEraの2028年計画、QbloxのGPU・CPU連携、Classiqの回路設計など、誤り訂正型の本格機を見すえた周辺の準備が目立ちます。一方で、いずれも計画や小規模な試験の段階なので、実力と期待は分けて見る必要があります。"
+  },
+  "calendar": [],
+  "quiz": [
+    {
+      "q": "パドヴァ大のERC助成で作る計画の装置は？",
+      "choices": [
+        "イオン100個の量子シミュレーター",
+        "光量子の暗号通信網",
+        "超伝導の冷却装置",
+        "量子鍵配送の中継局"
+      ],
+      "answer": 0,
+      "exp": "パドヴァ大は約333万ユーロの助成で、イオン100個の量子シミュレーターをつくり、分子のエネルギーや電荷の移動を調べる計画だと報じられました。"
+    },
+    {
+      "q": "QuEraの「Libra」について、記事で伝えられた計画は？",
+      "choices": [
+        "2026年に日本で稼働",
+        "2027年に株式を公開",
+        "2028年にAmazon Braketで提供",
+        "光方式に切り替える"
+      ],
+      "answer": 2,
+      "exp": "Libraは誤り耐性型の中性原子マシンで、QuEraの計画では2028年にAmazon Braketで提供される予定です。あくまで計画の段階です。"
+    },
+    {
+      "q": "Classiqの試験で、量子フーリエ変換の回路はどう変わった？",
+      "choices": [
+        "深さが約62%減った",
+        "量子ビットが62個になった",
+        "実行時間が62倍に延びた",
+        "誤り率が62%増えた"
+      ],
+      "answer": 0,
+      "exp": "ParityQCの技術を組み込み、8量子ビットの回路で深さを62%減らしたと報じられました。企業の試験結果で、小規模な例にとどまります。"
+    }
+  ]
+}
