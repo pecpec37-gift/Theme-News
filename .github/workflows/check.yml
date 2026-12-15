@@ -3,23 +3,62 @@ name: 今すぐcheck
 on:
   workflow_dispatch:
     inputs:
-      theme:
-        description: "テーマを選んでください"
-        required: true
-        type: choice
-        options:
-          - 半導体・光電融合
-          - 創薬・バイオテクノロジー
-          - エネルギー・核融合
-          - 防衛
-          - 量子コンピュータ
-          - 仮想通貨（暗号資産）
-          - 米国発信の日本に関するニュース
-          - 中国発信の日本に関するニュース
-          - 台湾発信の日本に関するニュース
-          - 韓国発信の日本に関するニュース
-          - 欧州発信の日本に関するニュース
-          - 東南アジア発信の日本に関するニュース
+      all_theme:
+        description: "★テーマ別 6つすべて"
+        type: boolean
+        default: false
+      all_overseas:
+        description: "★外国から見た日本 6つすべて"
+        type: boolean
+        default: false
+      semicon:
+        description: "半導体・光電融合"
+        type: boolean
+        default: false
+      bio:
+        description: "創薬・バイオテクノロジー"
+        type: boolean
+        default: false
+      energy:
+        description: "エネルギー・核融合"
+        type: boolean
+        default: false
+      defense:
+        description: "防衛"
+        type: boolean
+        default: false
+      quantum:
+        description: "量子コンピュータ"
+        type: boolean
+        default: false
+      crypto:
+        description: "仮想通貨（暗号資産）"
+        type: boolean
+        default: false
+      from_us:
+        description: "米国発信の日本に関するニュース"
+        type: boolean
+        default: false
+      from_cn:
+        description: "中国発信の日本に関するニュース"
+        type: boolean
+        default: false
+      from_tw:
+        description: "台湾発信の日本に関するニュース"
+        type: boolean
+        default: false
+      from_kr:
+        description: "韓国発信の日本に関するニュース"
+        type: boolean
+        default: false
+      from_eu:
+        description: "欧州発信の日本に関するニュース"
+        type: boolean
+        default: false
+      from_sea:
+        description: "東南アジア発信の日本に関するニュース"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -31,9 +70,45 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  pick:
+    runs-on: ubuntu-latest
+    outputs:
+      themes: ${{ steps.pick.outputs.themes }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: themes.json
+      - name: 選ばれたテーマを確認
+        id: pick
+        env:
+          INPUTS: ${{ toJSON(inputs) }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          inp = json.loads(os.environ["INPUTS"])
+          on = lambda k: str(inp.get(k, "")).lower() == "true"
+          themes = json.load(open("themes.json", encoding="utf-8"))["themes"]
+          keys = [t["key"] for t in themes
+                  if on(t["key"]) or (on("all_overseas") if t.get("base") == "overseas" else on("all_theme"))]
+          names = [t["name"] for t in themes if t["key"] in keys]
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("themes=" + json.dumps(keys) + "\n")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write("### 選ばれたテーマ（%d）\n" % len(keys) + "".join("- %s\n" % n for n in names))
+          if not keys:
+              raise SystemExit("テーマが1つも選ばれていません。チェックを入れてから実行してください。")
+          print("selected:", keys)
+          PY
+
   check:
+    needs: pick
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        theme: ${{ fromJSON(needs.pick.outputs.themes) }}
     steps:
       - name: アプリ本体（main）を取得
         uses: actions/checkout@v4
@@ -71,7 +146,7 @@ jobs:
       - name: 指示文を組み立てる
         id: task
         env:
-          THEME: ${{ inputs.theme }}
+          THEME: ${{ matrix.theme }}
         run: |
           mkdir -p task
           python3 app/scripts/build_prompt.py app "$THEME" task/prompt.md >> "$GITHUB_OUTPUT"
@@ -106,9 +181,13 @@ jobs:
           git config user.email "pecpec37@gmail.com"
           git add data
           git commit -q -m "$MSG"
-          if ! git push origin HEAD:news; then
+          # 複数のテーマを同時に処理するので、ほかのテーマが先に push していたら取り込んでやり直す
+          ok=""
+          for i in 1 2 3 4 5 6; do
+            if git push origin HEAD:news; then ok=1; break; fi
+            sleep $((i * 5))
             git fetch origin news
             git rebase origin/news
-            git push origin HEAD:news
-          fi
+          done
+          [ -n "$ok" ] || { echo "push に失敗しました"; exit 1; }
           echo "### ${{ steps.task.outputs.name }}：${{ steps.task.outputs.label }} を配信しました" >> "$GITHUB_STEP_SUMMARY"

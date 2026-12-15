@@ -11,7 +11,7 @@
 ## 仕組み
 
 1. アプリの「今すぐcheck」→ GitHub の Actions 画面が開く
-2. **Run workflow** → テーマを選んで実行（GitHubにログインしているリポジトリの持ち主だけが実行できます）
+2. **Run workflow** → 読みたいテーマにチェックを入れて実行（複数可。「★テーマ別 6つすべて」「★外国から見た日本 6つすべて」も選べます。最大3テーマずつ同時に処理。GitHubにログインしているリポジトリの持ち主だけが実行できます）
 3. `.github/workflows/check.yml` が Claude（Anthropic API）を動かし、`news` ブランチの `data/<テーマ>/editions/<id>.json` に版を書く
 4. `scripts/publish.py` が内容を検査して `data/<テーマ>/index.json` を更新し、`news` ブランチに push
 5. 開いたままのアプリが1分ごとに確認し、新しい版を表示（5〜10分ほど）
@@ -30,7 +30,7 @@
 - `prompts/<テーマ>.md` … テーマごとの調べ方と注意
 - `prompts/overseas.md` … 「海外から見た日本」6テーマ共通の方針（themes.json の `"base": "overseas"` で各地域の指示文の前に入る）
 - `scripts/build_prompt.py` / `scripts/publish.py` … 指示文の組み立てと、版の検査・一覧更新
-- テーマを増やすときは `themes.json` に追加し、`prompts/<key>.md` を作り、`check.yml` の `options` にテーマ名を足す
+- テーマを増やすときは `themes.json` に追加し、`prompts/<key>.md` を作り、`check.yml` の `inputs` にチェックボックス（boolean）を足す
 
 ## 費用
 
