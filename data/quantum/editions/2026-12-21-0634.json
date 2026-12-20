@@ -1,0 +1,121 @@
+{
+  "id": "2026-12-21-0634",
+  "theme": "quantum",
+  "label": "12月21日（月）6:34版",
+  "coverage": "12月17日〜12月19日（前の版と重なる話題は除いています）",
+  "minutes": 5,
+  "points": [
+    "Googleなどの研究者が、量子コンピュータを複数台つなぐと暗号の鍵を約21秒で破れるとの試算（プレプリント）を公表",
+    "Quantinuumが98量子ビット機Helios上の研究3本を公開。理研も参加するが、いずれも査読前",
+    "ドイツが量子鍵配送の実験衛星QUBE IIを運用開始。2029年に後継機を予定",
+    "欧州の金融機関で量子への備えがある会社は約4%との調査。移行の準備が課題に"
+  ],
+  "items": [
+    {
+      "cat": "crypto",
+      "tag": "プレプリント・試算",
+      "headline": "量子機を並列化すれば鍵を約21秒で破れる試算",
+      "body": "Google Quantum AI、スウェーデンのKTH、同国軍関係の研究者が、暗号資産で使われる256ビットの楕円曲線暗号について、誤り訂正付き量子コンピュータを複数台で並列に動かせば、鍵の割り出しを約21秒に縮められるとの試算を出した。1台なら約292秒という。超伝導方式の高速な機械を仮定し、13台をつなぐか37台を連携させる想定である。実機での実証ではなく、査読前の論文による理論的な見積もりだ。",
+      "why": "取引の承認待ちの間に鍵を破られる攻撃が現実味を帯びるかを測る材料。対策は耐量子署名への移行だと著者は述べる。",
+      "jp": "暗号資産や電子署名を使う国内の事業者も、移行計画を考える必要がある。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/google-quantum-ai-and-kth-estimate-parallelized-quantum-fleet-could-cut-secp256k1-on-spend-attack-time-to-21-seconds/"
+    },
+    {
+      "cat": "hardware",
+      "tag": "プレプリント",
+      "headline": "Quantinuum、98量子ビット機で3本の研究を公開",
+      "body": "イオントラップ方式の98量子ビット機「Helios」を使った3本の論文が、12月にarXivで公開された。2本は物質の3次元的な振る舞いの模擬計算で、約96量子ビットを使う。もう1本は、使える量子ビットより大きな計算を工夫して動かす手法で、対象の計算では実行時間と誤りを約半分にしたとする。いずれも同社関連の研究者による結果で、査読や第三者の検証はまだ済んでいない。",
+      "why": "量子ビット数だけでなく、誤りをどこまで抑えて実際の科学計算に使えるかが問われる段階に入っている。",
+      "jp": "3本のうち1本には理化学研究所の研究者が加わっており、国内の研究とも接点がある。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/quantinuums-three-helios-preprints-signal-shift-from-2d-benchmarking-to-3d-physics-and-adaptive-execution/"
+    },
+    {
+      "cat": "crypto",
+      "tag": "運用開始",
+      "headline": "ドイツ、量子鍵配送の実験衛星QUBE IIを運用開始",
+      "body": "ドイツ研究省が、量子鍵配送（盗聴されると検知できる仕組みで暗号の鍵を送る技術）の実験用超小型衛星「QUBE II」の運用開始を宣言した。重さは約10〜11キロで、2026年5月に打ち上げられた。衛星から地上へ光で鍵を交換する実験を、2つの波長帯で行う。2029年には後継のQUBE IIIを予定し、実運用に近い条件での検証を目指すと発表された。",
+      "why": "地上の光ファイバーでは難しい長距離の量子通信を、衛星で実現できるかを確かめる試み。",
+      "jp": "日本も衛星量子通信を研究しており、欧州の進み方は比較材料になる。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/germany-commissions-qube-ii-quantum-key-distribution-cubesat-and-launches-2029-qube-iii-follow-on-mission/"
+    },
+    {
+      "cat": "company",
+      "tag": "調査報告",
+      "headline": "欧州の金融、量子への備えがある会社は約4%",
+      "body": "コンサルティング大手KPMGと調査会社TRENDONEが、金融サービス向けの調査を公表した。それによると、量子コンピュータに備えた戦略を持つ欧州の金融機関は約4%にとどまる。EUは耐量子暗号への移行期限を2030年と2035年に置いている。調査は耐量子暗号への対応状況や、従来方式と組み合わせる試験導入の目安もまとめている。",
+      "why": "期限が決まっていても準備が進んでいない現状を示す。移行には棚卸しと時間が要る。",
+      "jp": "国内の金融機関にも同様の課題があり、準備の進み具合が注目される。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/kpmg-and-trendone-publish-quantum-action-is-now-financial-services-study-mapping-pqc-compliance-and-hybrid-pilot-benchmarks/"
+    },
+    {
+      "cat": "software",
+      "tag": "実証段階",
+      "headline": "量子機で囲碁を打つ試み、アマ強豪クラブ級",
+      "body": "Mothという企業が、囲碁を打つシステムの一部に量子計算を使い、QuantinuumのHeliosとIBMのNighthawk r2という2種類の量子機で性能を測った。強さは、おおよそアマチュアのクラブ強豪レベルだったという。同社は量子優位（従来のコンピュータより優れること）を主張していない。量子機を実用的な課題にどう組み込めるかを試す、初期の比較実験といえる。",
+      "why": "宣伝先行になりやすい分野で、優位を主張せず実機の比較にとどめた点は冷静な報告といえる。",
+      "jp": "囲碁は日本に縁が深く、AIと量子の組み合わせの話題として関心を集めそうだ。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/moth-benchmarks-quantum-powered-go-feature-layer-across-quantinuums-helios-and-ibms-nighthawk-r2/"
+    },
+    {
+      "cat": "hardware",
+      "tag": "計画",
+      "headline": "シリコン方式のSQC、冷却装置を2027年に導入へ",
+      "body": "オーストラリアのSilicon Quantum Computingは、米Maybell Quantumの極低温冷却装置を、2027年にシドニーの施設へ導入することで合意した。量子コンピュータは極めて低い温度で動かすため、冷却設備が欠かせない。装置は必要に応じて増設できる構成という。同社は2033年までに誤り耐性のある機械をつくる目標を掲げているが、これは同社の計画であり実現は未確認だ。",
+      "why": "性能競争の裏で、冷却などの周辺設備を整えられるかも実用化の壁になる。",
+      "jp": "冷却装置や部品は日本企業にも商機があり、供給網の整備が課題となる。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/silicon-quantum-computing-and-maybell-quantum-partner-on-modular-cryogenic-infrastructure-for-2027-sydney-deployment/"
+    }
+  ],
+  "trend": {
+    "title": "流れ：量子の「脅威」を数字で測り、備えを迫る",
+    "body": "鍵を破るのに必要な規模や時間の試算が相次ぎ、金融などに移行の準備を促す流れが強まっている。一方、これらは多くが査読前の試算や企業の計画であり、実機の能力とは分けて見る必要がある。"
+  },
+  "calendar": [
+    {
+      "when": "1/1（金）",
+      "what": "米国の国家安全保障向け調達で、耐量子暗号の利用義務が始まる予定（CNSA 2.0）",
+      "cat": "crypto"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Googleなどの試算で、鍵の割り出し時間を短くする方法は？",
+      "choices": [
+        "量子機を複数台で並列に動かす",
+        "量子ビットを常温で動かす",
+        "暗号の鍵を短くする",
+        "衛星で鍵を送る"
+      ],
+      "answer": 0,
+      "exp": "記事では、誤り訂正付きの量子コンピュータを複数台で並列に動かすと、1台で約292秒かかる鍵の割り出しが約21秒に縮まるとの試算だと説明している。"
+    },
+    {
+      "q": "QuantinuumのHelios関連の3本の論文について正しいのは？",
+      "choices": [
+        "すべて査読を終えている",
+        "第三者が結果を検証済み",
+        "arXivの査読前論文である",
+        "日本の研究者は参加していない"
+      ],
+      "answer": 2,
+      "exp": "3本はarXivで公開された査読前の論文で、同社関連の研究者による結果である。第三者の検証は済んでいない。1本には理研の研究者も加わっている。"
+    },
+    {
+      "q": "ドイツのQUBE IIは何のための衛星か？",
+      "choices": [
+        "天気予報の精度向上",
+        "量子鍵配送の実験",
+        "量子コンピュータの冷却",
+        "囲碁AIの学習"
+      ],
+      "answer": 1,
+      "exp": "QUBE IIは量子鍵配送の実験用超小型衛星で、衛星から地上へ光で暗号の鍵を交換する実験を行う。2029年には後継機QUBE IIIを予定している。"
+    }
+  ]
+}
