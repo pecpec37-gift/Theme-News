@@ -1,0 +1,121 @@
+{
+  "id": "2026-12-22-0651",
+  "theme": "quantum",
+  "label": "12月22日（火）6:51版",
+  "coverage": "12月18日〜12月20日（前の版と重なる話題は除いています）",
+  "minutes": 5,
+  "points": [
+    "量子アルゴリズムの「どこで大きな速さが期待できるか」を24の問題で点検した一覧が公開された",
+    "量子ビットを普通の半導体工場の技術で作る構想を、Quobly社とSTマイクロが発表した",
+    "Googleが量子研究の大学プロジェクトに資金を出し、IBMの旧型チップは試験場として開放される",
+    "暗号が破られる時期の予想は会社ごとに幅があり、2030年前後という試算も出ている"
+  ],
+  "items": [
+    {
+      "cat": "software",
+      "tag": "研究報告",
+      "headline": "量子の速さが出る問題を24件点検",
+      "body": "非営利のOpen Quantum Instituteと、Google、Microsoft、NVIDIAの研究者が、24の計算問題について「従来のコンピュータより大幅に速くなりうるか」を調べた一覧をまとめた。とくに、データを量子コンピュータに読み込む手間と、結果を読み出す手間が、全体の速さを左右する壁になると指摘している。導入を考える企業向けに、アルゴリズムから先に確かめるチェックリストも示した。報道は要約のみで、個別の速さの数字は確認できていない。",
+      "why": "量子ビット数ではなく、実際の問題で本当に得をするかを見る視点を整理する動きで、期待と実力を分けて考える材料になる。",
+      "jp": "量子の活用を検討する国内企業も、まず対象の問題を見極める目安になる。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/open-quantum-institute-google-quantum-ai-microsoft-and-nvidia-catalog-24-super-quadratic-advantage-regimes/"
+    },
+    {
+      "cat": "hardware",
+      "tag": "学会発表",
+      "headline": "量子ビットを普通の半導体工場で作る案",
+      "body": "フランスのQuobly社とSTマイクロエレクトロニクスは、半導体の国際会議IEDM 2026で、シリコンの電子スピンを使う量子ビットと通常の制御回路を1つのチップに載せる設計を発表した。28ナノメートル級の既存の製造技術に合わせた方式で、極低温での設計キットも用意したという。大量生産に向く道筋を示す発表で、完成した大規模機の性能が示されたわけではない。",
+      "why": "量子ビットを増やすには製造のしやすさが鍵になる。既存の半導体工場を使えれば、量産と低コスト化につながる可能性がある。",
+      "jp": "半導体産業が強い日本にとっても、量子機の製造で関われる余地を考える材料になる。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/quobly-and-stmicroelectronics-detail-28nm-fd-soi-cmos-architecture-and-cryogenic-design-kit-for-300mm-silicon-spin-qubits/"
+    },
+    {
+      "cat": "company",
+      "tag": "提携",
+      "headline": "IBMの27量子ビット旧型機を試験場に",
+      "body": "米ニューメキシコ州を拠点とするElevate Quantumと、制御装置メーカーのQuantum Machinesは、アルバカーキに共用の試験設備をつくる。IBMの27量子ビットの旧型チップ「Falcon」を、IBMの新しい提供プログラムを通じて使い、他社製の制御装置と組み合わせて試せるようにする。最新機ではなく旧型を研究や開発の練習用に開放する取り組みである。",
+      "why": "最先端機は高価で使える人が限られる。旧型機の開放は、周辺機器やソフトを作る企業が試作しやすくなる点で意味がある。",
+      "jp": "国内の装置・ソフト企業にとっても、同様の共用設備の整備が課題になる。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/elevate-quantum-and-quantum-machines-establish-open-testbed-pairing-27-qubit-ibm-quantum-falcon-chip-with-third-party-control/"
+    },
+    {
+      "cat": "company",
+      "tag": "研究支援",
+      "headline": "Googleが大学の量子研究16件に資金",
+      "body": "Google.orgとGoogle Quantum AIは、誤り訂正を前提とした初期の量子アルゴリズムや、量子コンピュータの安全性を扱う大学の研究16件に、それぞれ最大10万ドルを出すと発表した。25人の研究者、17機関が対象になる。別に、生命科学などを扱う「REPLIQA」の7件を選び、若手向けに100万ドルを追加して、この取り組みの総額は1,100万ドルになった。",
+      "why": "大企業が基礎研究の担い手を広げる動きで、人材の育成と、応用の種探しの両方を狙っているとみられる。",
+      "jp": "日本の大学や研究者にとっても、海外企業の研究資金の動きは参考になる。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/google-org-and-google-quantum-ai-award-16-academic-projects-targeting-early-fault-tolerant-algorithms-and-qpu-security/"
+    },
+    {
+      "cat": "policy",
+      "tag": "民間報告書",
+      "headline": "スペイン、量子の強みと弱みを整理",
+      "body": "スペインの民間財団Fundación Cotecは、国内の量子の状況をまとめた報告書を出した。ソフトウェアと暗号の分野は強い一方、量子コンピュータ本体は外国製に大きく頼っていると分析している。研究の成果を産業に結びつけるため、10項目の優先的な行動も提案した。政府の公式な計画ではなく、民間の提言である。",
+      "why": "各国が自国の強い分野と足りない分野を見極め、投資先を絞ろうとする流れを示す例になる。",
+      "jp": "日本も装置の国産化と応用の両面で、自国の強みをどう生かすかが問われる。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/fundacion-cotec-report-maps-spains-quantum-ecosystem-and-outlines-ten-actions-to-scale-industrial-adoption/"
+    },
+    {
+      "cat": "crypto",
+      "tag": "企業の試算",
+      "headline": "暗号が破られる時期を示す時計が登場",
+      "body": "量子関連企業のZapata Quantumは、現在使われる暗号が量子コンピュータで破られる時期を示す「Q-Dayクロック」を公開した。同社の試算では、ビットコインなどが使う楕円曲線暗号は2030年、RSA-2048は2031年が脅威の時期になる。各社の計画や研究の進み具合に応じて、数字は更新される仕組みだという。1社の試算であり、時期には大きな不確かさがある。",
+      "why": "暗号の入れ替えには年単位の時間がかかる。破られる時期の見通しは、移行を急ぐかどうかの判断材料になる。",
+      "jp": "国内の金融機関や官公庁も、長く守るべきデータの暗号を点検する時期に来ている。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/zapata-quantum-launches-dynamic-q-day-clock-modeling-2030-ecc-and-2031-rsa-2048-threat-horizons/"
+    }
+  ],
+  "trend": {
+    "title": "流れ：数の競争から「使える条件」の見極めへ",
+    "body": "量子ビットの数を競う段階から、どの問題で本当に得をするか、どう作れば量産できるか、いつ暗号が危うくなるかを具体的に見積もる動きが目立つ。期待先行の話と実力を分けて見る材料が増えている。"
+  },
+  "calendar": [
+    {
+      "when": "1/1（金）",
+      "what": "米国の国家安全保障向け調達で、耐量子暗号の利用義務が始まる予定（CNSA 2.0）",
+      "cat": "crypto"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "24の問題で量子の速さを点検した報告が、壁として指摘した点は？",
+      "choices": [
+        "電気代が高すぎること",
+        "データの読み込みと読み出しの手間",
+        "量子ビットの名前が統一されていないこと",
+        "利用できるクラウドが少ないこと"
+      ],
+      "answer": 1,
+      "exp": "報告は、量子コンピュータにデータを読み込む手間と結果を読み出す手間が、全体の速さを左右する壁になると指摘している。計算そのものだけでは判断できない。"
+    },
+    {
+      "q": "QuoblyとSTマイクロが発表した量子ビットの設計の特徴は？",
+      "choices": [
+        "超低温を使わずに動かす",
+        "光の粒だけで計算する",
+        "既存の半導体製造に合わせた28ナノ級のチップ",
+        "原子を磁石で並べる"
+      ],
+      "answer": 2,
+      "exp": "シリコンの電子スピンを使う量子ビットと制御回路を、28ナノメートル級の既存の製造技術に合う1つのチップにまとめる設計で、量産しやすい点を狙っている。"
+    },
+    {
+      "q": "Zapata Quantumの試算でRSA-2048が脅威になる時期は？",
+      "choices": [
+        "2028年",
+        "2029年",
+        "2030年",
+        "2031年"
+      ],
+      "answer": 3,
+      "exp": "同社のQ-Dayクロックは、楕円曲線暗号を2030年、RSA-2048を2031年と見ている。ただし1社の試算で、更新される前提の見通しである。"
+    }
+  ]
+}
