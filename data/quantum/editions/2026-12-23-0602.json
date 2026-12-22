@@ -1,0 +1,136 @@
+{
+  "id": "2026-12-23-0602",
+  "theme": "quantum",
+  "label": "12月23日（水）6:02版",
+  "coverage": "12月15日〜12月21日（前の版と重なる話題は除いています）",
+  "minutes": 5,
+  "points": [
+    "Microsoftが、耐量子暗号への移行目標を2029年から2027年末へ前倒しした",
+    "IBMの研究チームが、シリコン製の量子ビット18個で誤り訂正を繰り返し試した（プレプリント）",
+    "Alice & Bobが、RSA-2048の解読に要る論理量子ビットの見積もりを減らしたと発表した",
+    "米エネルギー省が約4億ドルの量子研究の公募を開き、カナダも2億カナダドルの第2段階を提案した"
+  ],
+  "items": [
+    {
+      "cat": "crypto",
+      "tag": "企業の発表",
+      "headline": "Microsoft、耐量子暗号への移行を2027年末に前倒し",
+      "body": "Microsoftは、主要な製品やサービスを「従来の暗号と耐量子暗号を重ねて使う方式」へ移す目標を、2029年から2027年末へ早めると発表した。理由として、AI研究機関の最近の成果から、AIが既存の暗号の数学的な弱点を見つける可能性が示されたことを挙げる。将来の量子コンピュータの脅威に、この懸念が加わった形だ。詳しい工程表は2027年1月下旬に公表予定で、管理ツールの多くも2027年初めの提供となる。脅威の評価は同社自身の説明で、第三者の検証は示されていない。",
+      "why": "大手IT企業が量子とAIの両面から移行を急ぎ始め、取引先や利用企業にも対応の圧力が広がりそう。",
+      "jp": "Windows・Azureを使う日本企業も、自社の暗号の棚卸しが必要になる。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/microsoft-accelerates-post-quantum-cryptography-transition-to-end-of-2027-citing-ai-driven-cryptographic-threats/"
+    },
+    {
+      "cat": "hardware",
+      "tag": "プレプリント",
+      "headline": "IBMチーム、シリコン量子ビットで誤り訂正を反復",
+      "body": "IBMの研究チームは、半導体の技術で作るシリコン製チップ（最大18個の量子ビット）で、3種類の誤り訂正の方式を複数回くり返す実験をしたと報告した。2つの量子ビットをつなぐ操作の誤りは約0.16%だった。一方で、訂正によって誤りが減る「損益分岐点」にはまだ届いておらず、量子ビットの状態が外へ漏れる現象も課題とされる。論文は査読前のプレプリントで、第三者による確認はこれからだ。",
+      "why": "量子ビット数でなく、誤りをどれだけ抑えられるかが実用化の鍵。半導体の工場を使える方式として注目される。",
+      "jp": "半導体製造に強い日本の企業・研究機関にも関わる方式。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/ibm-silicon-spin-qubit-team-demonstrates-multi-code-qec-and-sub-ppm-repetition-codes-on-18-qubit-processor/"
+    },
+    {
+      "cat": "crypto",
+      "tag": "プレプリント",
+      "headline": "RSA-2048解読の必要量子ビット見積もりが減少",
+      "body": "フランスのAlice & Bobは、広く使われる暗号RSA-2048を量子コンピュータで解くのに必要な「誤りを訂正済みの量子ビット（論理量子ビット）」の見積もりを、最小で約1,200個まで減らしたとする論文を公開した。従来の見積もりは約1,430個だった。ただし、量子ビットを減らす型は計算の回数が大きく増える。数字は機械に依存しない理論上の見積もりで、論文は査読前だ。実際にそれだけの規模の誤り訂正機は、まだ存在しない。",
+      "why": "解読に必要な規模の見積もりは年々下がっており、移行計画を立てる根拠として参照される。",
+      "jp": "暗号の寿命を見積もる際の目安になる。ただし実機はまだ遠い。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/alice-bobs-shor-cuts-paper-trims-logical-qubits-toffoli-gates-and-shots-for-factoring-rsa-2048/"
+    },
+    {
+      "cat": "software",
+      "tag": "企業の発表",
+      "headline": "NVIDIA、誤り訂正や自動調整の取り組みを公表",
+      "body": "NVIDIAは12月15日ごろ、量子コンピュータ向けの取り組みを発表した。誤りの検出結果を高速に読み解く「デコード」で、同社のソフトの更新により、ある方式の試験で処理量が6倍になったという。Atom Computingは、機械の調整をAIが自動で行う実験を示した。また、Iceberg Quantumは、Diraqの方式で論理量子ビット1,000個が物理量子ビット約15万個で足りると試算した。いずれも各社の発表や試算で、実機での実用性は今後の確認が必要だ。",
+      "why": "量子機は、GPUなど既存の計算機と組み合わせて動かす流れが強まっている。",
+      "jp": "スパコンとの連携を進める国内の研究機関にも関係する。",
+      "src": "IT Brief Australia",
+      "url": "https://itbrief.com.au/story/nvidia-unveils-quantum-projects-to-cut-errors-qubits"
+    },
+    {
+      "cat": "policy",
+      "tag": "公募",
+      "headline": "米エネルギー省、約4億ドルの量子研究を公募",
+      "body": "米エネルギー省の科学局は、2027年度の公募で、量子情報科学の研究に約4億ドルを充てるとした。対象は、誤り耐性のある量子ビット間の接続、材料、植物や微生物の画像診断、核物理など。大学、非営利団体、企業が応募できる。提出期限は分野ごとに異なり、たとえば計算科学の分野は2027年2月28日が本申請の期限だ。量子ビットの新方式だけを作る提案や、量子鍵配送などは対象外とされる。",
+      "why": "米国が基礎研究の裾野に継続して資金を出す姿勢を示す動き。",
+      "jp": "日本の大学・企業にとっては、国際共同研究を考える際の参考になる。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/u-s-department-of-energy-fy-2027-open-solicitation-funds-quantum-routing-materials-bioimaging-and-nuclear-physics-qis/"
+    },
+    {
+      "cat": "policy",
+      "tag": "提案段階",
+      "headline": "カナダ、量子企業支援の第2段階に2億カナダドル",
+      "body": "カナダ政府は、国内の量子コンピュータ企業を育てる「量子チャンピオンズ計画」の第2段階として、最大2億カナダドル（約1.4億米ドル）を提案した。対象は、2025年末に始まった第1段階（最大9,200万カナダドル、Anyon Systems、Nord Quantique、Photonic、Xanadu の4社）で、技術目標を満たした企業に限られる。申請の受け付けや契約交渉は2027年初めに始まる見通しで、金額や受け取る企業はまだ決まっていない。",
+      "why": "目標を達成した企業に絞って資金を渡す、成果連動型の支援の例になる。",
+      "jp": "国産機の支援を考える日本にも、比較材料となる。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/canada-announces-proposed-200m-cad-139-2m-usd-phase-2-of-the-canadian-quantum-champions-program/"
+    },
+    {
+      "cat": "company",
+      "tag": "契約",
+      "headline": "Pasqal、ベトナムのFPTに140量子ビット機を提供へ",
+      "body": "中性原子方式の量子コンピュータを作るフランスのPasqalは、ベトナムのIT大手FPTと7年間の契約を結んだ。140量子ビットの「Orion Gamma」をFPTのAI向け施設に置き、2027年の稼働を見込む。Pasqalにとってアジア初の商用導入になる。FPTは、企業向けにクラウドで量子計算を貸し出す計画だ。契約金額や、機械の誤り率などの性能は明らかにされておらず、稼働時期も現時点では予定にとどまる。",
+      "why": "量子機がGPU中心のAI施設に併設される形が、新興国にも広がり始めた。",
+      "jp": "アジアでの量子機の導入競争を知る材料になる。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/pasqal-and-fpt-corporation-sign-seven-year-agreement-to-deploy-140-qubit-orion-gamma-system-in-vietnam/"
+    }
+  ],
+  "trend": {
+    "title": "流れ：暗号の移行を急ぐ動きと、誤り訂正の地道な積み上げ",
+    "body": "Microsoftの前倒しやAlice & Bobの見積もりなど、暗号の備えを早める話が続いた。一方、IBMのシリコン実験やNVIDIAの発表のように、誤り訂正は「量子ビットの数」より「誤りをどう抑えるか」に焦点が移っている。どれも企業の発表やプレプリントで、実機での確認はこれからだ。"
+  },
+  "calendar": [
+    {
+      "when": "1/1（金）",
+      "what": "米国の国家安全保障向け調達で、耐量子暗号の利用義務が始まる予定（CNSA 2.0）",
+      "cat": "crypto"
+    },
+    {
+      "when": "1/10（日）",
+      "what": "米エネルギー省、量子の接続技術の分野の事前申請期限（現地日付ベース）",
+      "cat": "policy"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Microsoftが耐量子暗号への移行目標を早めた先は？",
+      "choices": [
+        "2026年末",
+        "2027年末",
+        "2029年末",
+        "2035年末"
+      ],
+      "answer": 1,
+      "exp": "Microsoftは主要な製品やサービスを従来暗号と耐量子暗号を重ねる方式へ移す目標を、2029年から2027年末へ前倒しした。AIによる暗号攻撃の発見への懸念も理由に挙げた。"
+    },
+    {
+      "q": "Alice & Bobの論文は、何の見積もりを減らしたとする？",
+      "choices": [
+        "実機でRSAを解読した時間",
+        "量子機の価格",
+        "査読を終えた標準の数",
+        "解読に必要な論理量子ビット数"
+      ],
+      "answer": 3,
+      "exp": "RSA-2048の解読に要る論理量子ビットを最小約1,200個とする見積もりを示した。ただし査読前で、実機はまだそこまで届いていない。"
+    },
+    {
+      "q": "PasqalとFPTの契約で、ベトナムの装置はいつ稼働する見込み？",
+      "choices": [
+        "2027年",
+        "2024年",
+        "2030年",
+        "すでに稼働中"
+      ],
+      "answer": 0,
+      "exp": "140量子ビットのOrion GammaをFPTのAI向け施設に置き、2027年の稼働を見込む。稼働時期は現時点では予定で、契約金額などは明らかにされていない。"
+    }
+  ]
+}
