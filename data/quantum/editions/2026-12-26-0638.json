@@ -1,0 +1,115 @@
+{
+  "id": "2026-12-26-0638",
+  "theme": "quantum",
+  "label": "12月26日（土）6:38版",
+  "coverage": "12月19日〜12月22日（前の版と重なる話題は除いています）",
+  "minutes": 5,
+  "points": [
+    "IQMなどが52量子ビットで創薬向け計算を実施。ただし量子優位は主張していません",
+    "Google・Microsoft・NVIDIAなどが、量子の高速化が本物といえる問題24件を整理しました",
+    "ドイツの量子鍵配送の小型衛星が運用開始。鍵交換の結果はまだ報告されていません",
+    "欧州の金融機関で量子戦略を持つのは4%。耐量子暗号への移行期限が近づいています"
+  ],
+  "items": [
+    {
+      "cat": "software",
+      "tag": "プレプリント",
+      "headline": "52量子ビットで創薬向け化学計算を実施",
+      "body": "IQM、NVIDIA、ロンドン大学（UCL）などの研究チームは、約117万原子の生体分子の反応を調べる計算に量子コンピュータを組み込みました。量子の部分はIQMの54量子ビット機のうち52量子ビットで実行し、残りは大型のGPUで処理しています。誤りを抑える工夫でエネルギーの誤差は約10分の1になり、従来手法に近い結果が出ました。ただし対象は古典計算でも十分解ける問題で、研究チームも量子優位は主張していません。論文は査読前の公開段階です。",
+      "why": "量子を「万能機」ではなく、スパコンの一部品として使う現実的な形を示した例です。",
+      "jp": "日本の創薬・材料企業にとっても、量子とGPUの連携は取り組みやすい方向です。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/iqm-qmatter-ucl-lrz-and-nvidia-run-52-qubit-iterative-qsci-inside-million-atom-drug-target-simulation/"
+    },
+    {
+      "cat": "software",
+      "tag": "プレプリント",
+      "headline": "量子の「本物の高速化」24件を整理",
+      "body": "Open Quantum Institute、Google、Microsoft、NVIDIA、JPMorganChaseの研究者が、量子コンピュータで計算が大幅に速くなる可能性のある問題24件を整理した文書を公開しました。理論上は速くなる問題でも、データの読み込みや結果の確認に手間がかかり、実際には得をしないことがあります。文書はそうした条件を点検する目安を示しています。信頼できる根拠が固い分野は意外に狭いとしています。査読前の論文です。",
+      "why": "「量子優位」の宣伝を冷静に見分けるための物差しになります。",
+      "jp": "量子の導入を検討する日本企業が、期待しすぎないための参考になります。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/open-quantum-institute-google-quantum-ai-microsoft-and-nvidia-catalog-24-super-quadratic-advantage-regimes/"
+    },
+    {
+      "cat": "crypto",
+      "tag": "運用開始",
+      "headline": "ドイツ、量子鍵配送の衛星を運用開始",
+      "body": "ドイツのバー研究相が12月19日、量子鍵配送（盗聴を検知できる暗号の鍵の共有方式）の実験用小型衛星「QUBE II」の運用開始を宣言しました。重さは約10キロ。5月に打ち上げられ、衛星から地上局へ鍵を送る実験をこれから始めます。記事は、鍵交換の結果はまだ報告されていないとしています。後継の「QUBE III」も2029年の実施に向けて資金が決まりました。",
+      "why": "地上の光ファイバーでは届かない遠距離の量子通信を、衛星で実現する試みです。",
+      "jp": "日本も衛星での量子通信を研究しており、欧州の進み具合は比較材料になります。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/germany-commissions-qube-ii-quantum-key-distribution-cubesat-and-launches-2029-qube-iii-follow-on-mission/"
+    },
+    {
+      "cat": "crypto",
+      "tag": "調査報告",
+      "headline": "欧州の金融、量子戦略ありは4%",
+      "body": "KPMGドイツと調査会社TRENDONEが、銀行・保険・資産運用向けの報告書を公表しました。調査対象の欧州組織のうち、量子コンピュータの戦略を決めているのは4%にとどまるといいます。EUの指針では、リスクの高いシステムは2030年まで、全体は2035年までに耐量子暗号へ移るとされています。今は盗んだ暗号データを将来解読する「今盗んで後で解読」への備えが必要だと指摘しています。量子鍵配送は一部の高い安全性が必要な回線向けで、ソフトの移行の代わりにはならないとしています。",
+      "why": "契約書や保険のように長く保管するデータほど、早めの暗号移行が必要になります。",
+      "jp": "日本の金融機関も、暗号の使用状況の棚卸しが課題になります。",
+      "src": "Quantum Computing Report（KPMG・TRENDONE報告）",
+      "url": "https://quantumcomputingreport.com/kpmg-and-trendone-publish-quantum-action-is-now-financial-services-study-mapping-pqc-compliance-and-hybrid-pilot-benchmarks/"
+    },
+    {
+      "cat": "hardware",
+      "tag": "学会発表",
+      "headline": "量産ラインで作るシリコン量子ビット",
+      "body": "フランスのQuobly、STマイクロエレクトロニクスなどが、半導体の国際学会IEDMで、シリコンの量子ビットと制御回路を同じチップにまとめる設計を発表しました。STの300ミリ工場で作る方式で、既存の半導体技術を活かせるのが特徴です。チップ上のアンテナで電子のスピンを動かす実験は示されましたが、大規模な量子コンピュータとして動いたわけではなく、多くは設計の段階です。",
+      "why": "量子ビットを数百万個に増やすには、半導体の量産技術が欠かせないと見られています。",
+      "jp": "日本の半導体・装置メーカーにも関わりが深い方式です。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/quobly-and-stmicroelectronics-detail-28nm-fd-soi-cmos-architecture-and-cryogenic-design-kit-for-300mm-silicon-spin-qubits/"
+    },
+    {
+      "cat": "hardware",
+      "tag": "計画",
+      "headline": "英国の150量子ビット試験機、誤り訂正へ",
+      "body": "英国政府の調達計画「ProQure」の一環で、IQMが率いる150量子ビットの超伝導方式の試験機に、チューリッヒ・インスツルメンツが制御装置を供給します。英Riverlaneの誤り訂正用の装置とつなぎ、計算の途中で結果を見て次の操作を変える仕組みを入れます。参加企業は、誤りを抑えた論理量子ビットの実験をこの機械で行う計画です。完成時期は示されていません。第2段階の契約は最大7500万ポンドの見込みです。",
+      "why": "量子ビット数より、誤りをリアルタイムで直す力が実用化のカギになっています。",
+      "jp": "日本の国産機開発でも、誤り訂正との組み合わせが共通の課題です。",
+      "src": "Quantum Computing Report",
+      "url": "https://quantumcomputingreport.com/zurich-instruments-to-supply-zqcs-control-system-with-real-time-branching-for-150-qubit-uk-proqure-testbed/"
+    }
+  ],
+  "trend": {
+    "title": "流れ：量子の「実力」を冷静に測る段階へ",
+    "body": "創薬計算では量子優位を主張しない形で成果が出され、24件の整理文書も、速くなる問題は限られると示しました。一方で衛星通信や誤り訂正、暗号の移行は、実際の運用や準備に進んでいます。期待と実力を分けて見る動きが強まっています。"
+  },
+  "calendar": [],
+  "quiz": [
+    {
+      "q": "IQMなどの52量子ビットの創薬向け計算について、正しい説明はどれ？",
+      "choices": [
+        "量子優位を実証したと主張した",
+        "古典計算でも解ける問題で、優位は主張せず",
+        "量子だけで全計算を行った",
+        "査読済みの論文として公開された"
+      ],
+      "answer": 1,
+      "exp": "対象は古典計算でも十分解ける問題で、研究チームは量子優位を主張していません。量子部分は52量子ビットで、残りはGPUで処理し、論文は査読前です。"
+    },
+    {
+      "q": "ドイツの小型衛星「QUBE II」の説明として正しいのは？",
+      "choices": [
+        "火星探査のための衛星",
+        "地上の光ファイバー用の中継器",
+        "量子鍵配送を試す衛星で、運用が始まった",
+        "すでに鍵交換の成功が報告された"
+      ],
+      "answer": 2,
+      "exp": "QUBE IIは量子鍵配送の実験衛星で、12月19日に運用開始が宣言されました。ただし鍵交換の結果はまだ報告されていません。"
+    },
+    {
+      "q": "KPMGなどの調査で、量子コンピュータの戦略を持つ欧州組織の割合は？",
+      "choices": [
+        "4%",
+        "24%",
+        "44%",
+        "84%"
+      ],
+      "answer": 0,
+      "exp": "調査対象の欧州組織のうち、量子コンピュータの戦略を定めているのは4%でした。EUの指針は高リスクの系統を2030年までに耐量子暗号へ移すよう求めています。"
+    }
+  ]
+}
