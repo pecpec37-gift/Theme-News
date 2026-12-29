@@ -359,7 +359,7 @@ select{font:inherit;font-size:14px;color:var(--ink);background:var(--paper);bord
       list = (idx.editions || []).filter(x => x && x.id).sort((a,b) => a.id < b.id ? 1 : -1);
       if(!list.length){
         $("meta").innerHTML = "<span>まだ版がありません</span>";
-        $("main").innerHTML = `<div class="empty">「${esc(theme.name)}」の版はまだありません。${ADMIN ? "上の「今すぐcheck」から最初の版を作れます。" : "新しい版が届くまでお待ちください。"}</div>`;
+        $("main").innerHTML = `<div class="empty">「${esc(theme.name)}」の版はまだありません。${ADMIN ? "上の「今すぐcheck」から最初の版を作れます。" : "毎朝7時ごろまでに新しい版が届きます。"}</div>`;
         if(manual) $("status").textContent = "まだ届いていません（" + nowHM() + " 確認）";
         return;
       }
