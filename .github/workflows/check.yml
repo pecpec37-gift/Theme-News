@@ -1,7 +1,8 @@
 name: 今すぐcheck
 
 on:
-  # 毎朝 6:05（日本時間）に12テーマすべてを作る。GitHub の cron は UTC なので 21:05
+  # 予備の定時実行（6:05 日本時間＝UTC 21:05）。本番は毎朝 5:58 の Claude スケジュール済みタスクが「今すぐcheck」を全テーマで実行する。
+  # GitHub の定時実行は数時間遅れることがあるので、今日の版がすでにあるテーマは飛ばす。
   schedule:
     - cron: "5 21 * * *"
   workflow_dispatch:
@@ -86,6 +87,7 @@ jobs:
         env:
           INPUTS: ${{ toJSON(inputs) }}
           EVENT: ${{ github.event_name }}
+          REPO: ${{ github.repository }}
         run: |
           python3 - <<'PY'
           import json, os
@@ -96,18 +98,41 @@ jobs:
           themes = json.load(open("themes.json", encoding="utf-8"))["themes"]
           keys = [t["key"] for t in themes
                   if on(t["key"]) or (on("all_overseas") if t.get("base") == "overseas" else on("all_theme"))]
+          # 定時実行は予備：毎朝のスケジュール済みタスクですでに今日の版ができたテーマは飛ばす
+          skipped = []
+          if os.environ.get("EVENT") == "schedule":
+              import urllib.request
+              from datetime import datetime, timedelta, timezone
+              today = datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%d")
+              left = []
+              for k in keys:
+                  try:
+                      url = f"https://raw.githubusercontent.com/{os.environ['REPO']}/news/data/{k}/index.json"
+                      with urllib.request.urlopen(url, timeout=20) as r:
+                          eds = json.load(r).get("editions") or []
+                      done = bool(eds) and str(eds[0].get("id", "")).startswith(today)
+                  except Exception:
+                      done = False
+                  (skipped if done else left).append(k)
+              keys = left
           names = [t["name"] for t in themes if t["key"] in keys]
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               f.write("themes=" + json.dumps(keys) + "\n")
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
               f.write("### 選ばれたテーマ（%d）\n" % len(keys) + "".join("- %s\n" % n for n in names))
-          if not keys:
+          if skipped:
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+                  f.write("今日の版がすでにあるので飛ばしたテーマ：%s\n" % "、".join(skipped))
+          if not keys and os.environ.get("EVENT") == "schedule":
+              print("今日の版はすべてそろっています。")
+          elif not keys:
               raise SystemExit("テーマが1つも選ばれていません。チェックを入れてから実行してください。")
           print("selected:", keys)
           PY
 
   check:
     needs: pick
+    if: needs.pick.outputs.themes != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
