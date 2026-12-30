@@ -404,7 +404,7 @@ select{font:inherit;font-size:14px;color:var(--ink);background:var(--paper);bord
 
   /* ---------- quiz ---------- */
   const quizOf = e => (Array.isArray(e && e.quiz) ? e.quiz : []).filter(q => q && q.q);
-  let qi = 0, picked = -1, shown = false, newsY = 0;
+  let qi = 0, picked = -1, shown = false;
   function qRender(){
     const qs = quizOf(current), n = qs.length;
     $("q-label").textContent = current ? current.label : "";
@@ -426,11 +426,11 @@ select{font:inherit;font-size:14px;color:var(--ink);background:var(--paper);bord
     $("q-next").textContent = qi === n-1 ? "おわる" : "次へ →";
   }
   function openQuiz(){
-    newsY = scrollY; qi = 0; picked = -1; shown = false; qRender();
+    qi = 0; picked = -1; shown = false; qRender();
     $("view-news").hidden = true; $("view-quiz").hidden = false; scrollTo({top:0}); onScroll();
   }
   function closeQuiz(){
-    $("view-quiz").hidden = true; $("view-news").hidden = false; scrollTo({top:newsY}); onScroll();
+    $("view-quiz").hidden = true; $("view-news").hidden = false; scrollTo({top:0}); onScroll();
   }
   $("q-card").addEventListener("click", ev => {
     if(ev.target.closest("#q-reveal")){ shown = !shown; qRender(); return; }
